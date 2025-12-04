@@ -1,0 +1,46 @@
+{
+    "name": "flyokai/application",
+    "description": "Flyokai Amphp Application",
+    "require": {
+        "php": "^8.1",
+        "flyokai/data-mate": "dev-dev@dev",
+        "flyokai/symfony-console": "dev-dev@dev",
+        "flyokai/laminas-db-driver-async": "^1||dev-main",
+        "flyokai/laminas-db-driver-amp": "^1||dev-main",
+        "flyokai/amp-channel-dispatcher": "^1||dev-main",
+        "flyokai/revolt-event-loop": "^1||dev-main",
+        "amphp/amp": "^3",
+        "amphp/mysql": "^3",
+        "amphp/file": "^3",
+        "amphp/cluster": "^2",
+        "amphp/http-server-router": "^2",
+        "amphp/http-client": "^5",
+        "amphp/serialization": "^1",
+        "kelunik/link-header-rfc5988": "^1",
+        "amphp/http-tunnel": "^2",
+        "amphp/http-server-form-parser": "^2",
+        "laminas/laminas-config": "^3.10",
+        "laminas/laminas-permissions-acl": "^2.16",
+        "laminas/laminas-validator": "^2.53",
+        "monolog/monolog": "^3",
+        "marcj/topsort": "^2.0.0",
+        "ext-posix": "*",
+        "ext-pcntl": "*"
+    },
+    "minimum-stability": "dev",
+    "license": [
+        "Proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "bootstrap.php",
+            "functions.php"
+        ],
+        "psr-4": {
+            "Flyokai\\Application\\": ""
+        }
+    },
+    "bin": [
+        "bin/ftsu-setup"
+    ]
+}

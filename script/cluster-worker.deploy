@@ -1,0 +1,66 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Values for these constants will be replaced during installation
+ */
+\define('FTSU_BOOTSTRAP', '$$FTSU_BOOTSTRAP$$');
+
+require_once FTSU_BOOTSTRAP;
+
+use Amp\Cluster\Cluster;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\Console\Input\ArgvInput;
+use Flyokai\Application\Application\ApplicationType;
+use Flyokai\Application\Bootstrap\Registry as BootstrapRegistry;
+use Flyokai\Application\Bootstrap\RootBootstrap;
+use Symfony\Component\Console\Application as ConsoleApplication;
+use Flyokai\Application\Console\CommandLoader;
+
+date_default_timezone_set('UTC');
+\Flyokai\Misc\ProfilerFacade::setEnabled(false);
+
+//[$arguments, $workerArguments] = CliArgumentParser::parseArguments($args, $argc, $argv, false);
+
+$myArgv = $argv;
+array_splice($myArgv, 1, 0, ['worker:start']);
+
+try {
+
+    $handler = new \Flyokai\Application\ErrorHandler;
+    set_error_handler([$handler, 'handler']);
+
+    date_default_timezone_set('UTC');
+    \Flyokai\Misc\ProfilerFacade::setEnabled(false);
+
+    $rootBootstrap = new RootBootstrap(
+        ApplicationType::Worker,
+        'cluster-worker',
+        BootstrapRegistry::modules(),
+    );
+
+    $application = $rootBootstrap->bootstrapApplication();
+
+    /** @var LoggerInterface $logger */
+    $logger = $application->getContainer()->get(LoggerInterface::class);
+
+    $application->start();
+
+    /** @var CommandLoader $commandLoader */
+    $commandLoader = $application->getContainer()->get('worker:command:loader');
+
+    /** @var ConsoleApplication $console */
+    $console = $application->getContainer()->get('worker:app');
+    $console->setCommandLoader($commandLoader);
+    $console->setAutoExit(false);
+    $console->run(new ArgvInput($myArgv));
+
+    Cluster::awaitTermination();
+
+    $application->stop();
+
+} catch (\Throwable $e) {
+    if (isset($logger)) $logger->error($e);
+    if (isset($application)) $application->stop();
+    throw $e;
+}

@@ -1,0 +1,53 @@
+<?php
+
+namespace Flyokai\Application\Setup\Install\Init;
+
+use Flyokai\Application\Application\Config as AppConfig;
+use Flyokai\Application\Application\Config\ConfigPile as AppConfigPile;
+use Flyokai\Application\Application\ConfigPath;
+use Flyokai\Application\Console\InputDefinition\SetupInstall\BaseConfigTuner as BaseConfigDefinition;
+use Flyokai\Application\Console\InputDefinition\SetupInstall\CryptTuner as CryptDefinition;
+use Flyokai\Application\Console\InputDefinition\SetupInstall\DbConfigTuner as DbConfigDefinition;
+use Flyokai\Application\Console\InputDefinition\SetupInstall\HttpTuner as HttpDefinition;
+use Flyokai\Application\Setup\AbstractStep;
+use Flyokai\Application\Setup\Context;
+
+class InitConfig extends AbstractStep
+{
+    /**
+     * @param AppConfigPile $appConfig
+     */
+    public function __construct(
+        protected AppConfig $appConfig
+    )
+    {
+    }
+
+    protected function _execute(Context $context): void
+    {
+        $input = $context->getInput();
+
+        $configInputOptions = [
+            DbConfigDefinition::DB_PORT => ConfigPath::DB_PORT,
+            DbConfigDefinition::DB_HOST => ConfigPath::DB_HOST,
+            DbConfigDefinition::DB_USER => ConfigPath::DB_USER,
+            DbConfigDefinition::DB_PASS => ConfigPath::DB_PASS,
+            DbConfigDefinition::DB_NAME => ConfigPath::DB_NAME,
+            DbConfigDefinition::DB_POOL_SIZE => ConfigPath::DB_POOL_SIZE,
+            DbConfigDefinition::DB_WORKER_LIMIT => ConfigPath::DB_WORKER_LIMIT,
+            BaseConfigDefinition::BASE_URL => ConfigPath::BASE_URL,
+            CryptDefinition::CRYPT_KEY => ConfigPath::CRYPT_KEY,
+            HttpDefinition::ADDRESS => ConfigPath::HTTP_ADDRESS,
+            HttpDefinition::SOCKET => ConfigPath::HTTP_SOCKET,
+            HttpDefinition::FORWARDED_HEADER_TYPE => ConfigPath::HTTP_FORWARDED_HEADER_TYPE,
+            HttpDefinition::TRUSTED_PROXIES => ConfigPath::HTTP_TRUSTED_PROXIES,
+            HttpDefinition::SSL_PASS => ConfigPath::SSL_PASS,
+            HttpDefinition::SSL_KEY => ConfigPath::SSL_KEY,
+            HttpDefinition::SSL_CERT => ConfigPath::SSL_CERT,
+        ];
+
+        foreach ($configInputOptions as $optionName => $cfgPath) {
+            $this->appConfig->set($cfgPath, (string)$input->getOption($optionName));
+        }
+    }
+}

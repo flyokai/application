@@ -1,0 +1,37 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Values for these constants will be replaced during installation
+ */
+\define('DS', DIRECTORY_SEPARATOR);
+\define('BP', '$$BP$$');
+\define('VENDOR_PATH', BP . '/app/etc/vendor_path.php');
+\define('FTSU_BP', '$$FTSU_BP$$');
+\define('FTSU_BIN_DIR', '$$FTSU_BIN_DIR$$');
+\define('FTSU_CLUSTER_WORKER', '$$FTSU_CLUSTER_WORKER$$');
+\define('FTSU_STORAGE_DIR', '$$FTSU_STORAGE_DIR$$');
+\define('FTSU_VAR_DIR', '$$FTSU_VAR_DIR$$');
+\define('FTSU_TMP_DIR', '$$FTSU_TMP_DIR$$');
+\define('FTSU_VENDOR_PATH', '$$FTSU_VENDOR_PATH$$');
+\define('FTSU_AUTOLOAD_PATH', '$$FTSU_AUTOLOAD_PATH$$');
+\define('FTSU_CONFIG_FILE', '$$FTSU_CONFIG_FILE$$');
+
+use function Amp\Internal\formatStacktrace;
+
+if (!function_exists('dumpDebugBacktrace')) {
+    function dumpDebugBacktrace(): bool
+    {
+        echo "\n".debugBacktrace()."\n\n";
+        return true;
+    }
+}
+
+if (!function_exists('debugBacktrace')) {
+    function debugBacktrace(): string
+    {
+        $trace = \debug_backtrace(\DEBUG_BACKTRACE_IGNORE_ARGS);
+        \array_shift($trace);
+        return formatStacktrace($trace);
+    }
+}
