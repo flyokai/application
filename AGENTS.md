@@ -64,6 +64,22 @@ Main application framework module providing bootstrap lifecycle, HTTP server, CL
 - `DbStepHelper` factory for package-specific DB steps
 - Uses `BootstrapRegistry::compositionSorter()` for DB step ordering
 
+### Deployment Lifecycle
+
+**Initial install** uses the original vendor script `vendor/bin/flyok-setup` (→ `bin/flyok-setup` + `bin/flyok-bootstrap.php`). These discover paths relatively from their own `__DIR__`. Run: `vendor/bin/flyok-setup install`
+
+During install, the `DeployAssets` finalize step generates **deployed scripts** from templates in `script/`:
+- `flyok-bootstrap.deploy` → deployed `flyok-bootstrap` — hardcoded absolute paths for `FLYOK_BP`, `FLYOK_VENDOR_PATH`, etc.
+- `flyok-console.deploy` → deployed `flyok-setup`, `flyok-console`, `flyok-cluster` — hardcoded paths + error handler, UTC timezone, profiler off
+- `cluster-worker.deploy` → deployed `cluster-worker`
+
+Placeholder replacement: `$$FLYOK_BP$$`, `$$FLYOK_BOOTSTRAP$$`, `$$FLYOK_APP_TYPE$$`, etc. are resolved from runtime constants at install time.
+
+**Upgrades must use the deployed `flyok-setup`**, not the vendor original, because:
+1. Deployed scripts have absolute paths baked in (environment-specific)
+2. They include production bootstrapping (error handler, profiler, timezone)
+3. `DeployAssets` is NOT `Repeatable` — it only runs during install, so upgrade assumes deployed scripts already exist
+
 ## Extension Points
 
 - **Routes**: In `TypeWeb` bootstrap, get `httpRouterBuilder:default` and call `addRoute()`
