@@ -4,9 +4,9 @@
 /**
  * Values for these constants will be replaced during installation
  */
-\define('FTSU_BOOTSTRAP', '$$FTSU_BOOTSTRAP$$');
+\define('FLYOK_BOOTSTRAP', '$$FLYOK_BOOTSTRAP$$');
 
-require_once FTSU_BOOTSTRAP;
+require_once FLYOK_BOOTSTRAP;
 
 use Amp\Cluster\Cluster;
 use Psr\Log\LoggerInterface;

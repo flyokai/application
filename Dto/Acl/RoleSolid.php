@@ -10,7 +10,7 @@ class RoleSolid implements HasIdDto, HasAltId, Solid
 {
     use RoleTrait;
     use \Flyokai\DataMate\Helper\Solid;
-    private string $fragileClassName = Role::class;
+    private string $draftClassName = Role::class;
     /**
      * @param non-empty-string $name
      * @param Resources $resources

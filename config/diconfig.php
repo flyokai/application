@@ -32,8 +32,8 @@ use Flyokai\Application\Application\CacheImpl as AppCacheImpl;
 use Flyokai\Application\Application\RepositoryContainer;
 use Flyokai\Application\Dto\Acl\Role as AclRoleDto;
 
-if (!defined('FTSU_BP')) {
-    throw new \RuntimeException('FTSU_BP constant is not defined.');
+if (!defined('FLYOK_BP')) {
+    throw new \RuntimeException('FLYOK_BP constant is not defined.');
 }
 
 $diConfig = $rootBootstrap->getDiConfig();

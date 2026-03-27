@@ -36,7 +36,7 @@ class AclTables extends AbstractStep
             ->addConstraint(new Constraint\PrimaryKey('role_id'))
             ->addConstraint(new Constraint\UniqueKey(
                 'name',
-                'FTSU_ACL_ROLE__NAME'
+                'FLYOK_ACL_ROLE__NAME'
             ))
         ;
 

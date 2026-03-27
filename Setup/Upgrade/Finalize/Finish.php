@@ -20,7 +20,7 @@ class Finish extends AbstractStep implements StepRepeatable
     }
     protected function _execute(Context $context): void
     {
-        \Laminas\Config\Factory::toFile(FTSU_CONFIG_FILE, $this->appConfig->local);
+        \Laminas\Config\Factory::toFile(FLYOK_CONFIG_FILE, $this->appConfig->local);
     }
 
 }

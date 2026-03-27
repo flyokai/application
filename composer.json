@@ -41,6 +41,6 @@
         }
     },
     "bin": [
-        "bin/ftsu-setup"
+        "bin/flyok-setup"
     ]
 }

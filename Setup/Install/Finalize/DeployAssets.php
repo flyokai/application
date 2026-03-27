@@ -26,9 +26,9 @@ class DeployAssets extends AbstractStep
     {
         $input = $context->getInput();
 
-        $bootstrapScript = (string)file_get_contents(FTSU_BIN_DIR.'/../script/ftsu-bootstrap.deploy');
-        $clusterWorkerScript = (string)file_get_contents(FTSU_BIN_DIR.'/../script/cluster-worker.deploy');
-        $consoleScript = (string)file_get_contents(FTSU_BIN_DIR.'/../script/ftsu-console.deploy');
+        $bootstrapScript = (string)file_get_contents(FLYOK_BIN_DIR.'/../script/flyok-bootstrap.deploy');
+        $clusterWorkerScript = (string)file_get_contents(FLYOK_BIN_DIR.'/../script/cluster-worker.deploy');
+        $consoleScript = (string)file_get_contents(FLYOK_BIN_DIR.'/../script/flyok-console.deploy');
 
         $replace = [];
         foreach (DeployTuner::constants() as $constName) {
@@ -41,26 +41,26 @@ class DeployAssets extends AbstractStep
         $clusterScript = $setupScript = $consoleScript;
 
         $consoleReplace = [
-            '$$FTSU_APP_TYPE$$' => 'cli',
-            '$$FTSU_APP_NAME$$' => 'ftsu-console',
-            '$$FTSU_COMMAND_LOADER$$' => 'cli:command:loader',
-            '$$FTSU_CONSOLE_APP$$' => 'cli:app',
+            '$$FLYOK_APP_TYPE$$' => 'cli',
+            '$$FLYOK_APP_NAME$$' => 'flyok-console',
+            '$$FLYOK_COMMAND_LOADER$$' => 'cli:command:loader',
+            '$$FLYOK_CONSOLE_APP$$' => 'cli:app',
         ];
         $consoleScript = str_replace(array_keys($consoleReplace), array_values($consoleReplace), $consoleScript);
 
         $clusterReplace = [
-            '$$FTSU_APP_TYPE$$' => 'cluster',
-            '$$FTSU_APP_NAME$$' => 'ftsu-cluster',
-            '$$FTSU_COMMAND_LOADER$$' => 'cluster:command:loader',
-            '$$FTSU_CONSOLE_APP$$' => 'cluster:app',
+            '$$FLYOK_APP_TYPE$$' => 'cluster',
+            '$$FLYOK_APP_NAME$$' => 'flyok-cluster',
+            '$$FLYOK_COMMAND_LOADER$$' => 'cluster:command:loader',
+            '$$FLYOK_CONSOLE_APP$$' => 'cluster:app',
         ];
         $clusterScript = str_replace(array_keys($clusterReplace), array_values($clusterReplace), $clusterScript);
 
         $setupReplace = [
-            '$$FTSU_APP_TYPE$$' => 'setup',
-            '$$FTSU_APP_NAME$$' => 'ftsu-setup',
-            '$$FTSU_COMMAND_LOADER$$' => 'setup:command:loader',
-            '$$FTSU_CONSOLE_APP$$' => 'setup:app',
+            '$$FLYOK_APP_TYPE$$' => 'setup',
+            '$$FLYOK_APP_NAME$$' => 'flyok-setup',
+            '$$FLYOK_COMMAND_LOADER$$' => 'setup:command:loader',
+            '$$FLYOK_CONSOLE_APP$$' => 'setup:app',
         ];
         $setupScript = str_replace(array_keys($setupReplace), array_values($setupReplace), $setupScript);
 

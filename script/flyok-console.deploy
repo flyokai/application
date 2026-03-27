@@ -4,14 +4,14 @@
 /**
  * Values for these constants will be replaced during installation
  */
-\define('FTSU_BOOTSTRAP', '$$FTSU_BOOTSTRAP$$');
-\define('FTSU_APP_TYPE', '$$FTSU_APP_TYPE$$');
-\define('FTSU_APP_NAME', '$$FTSU_APP_NAME$$');
-\define('FTSU_COMMAND_LOADER', '$$FTSU_COMMAND_LOADER$$');
-\define('FTSU_CONSOLE_APP', '$$FTSU_CONSOLE_APP$$');
+\define('FLYOK_BOOTSTRAP', '$$FLYOK_BOOTSTRAP$$');
+\define('FLYOK_APP_TYPE', '$$FLYOK_APP_TYPE$$');
+\define('FLYOK_APP_NAME', '$$FLYOK_APP_NAME$$');
+\define('FLYOK_COMMAND_LOADER', '$$FLYOK_COMMAND_LOADER$$');
+\define('FLYOK_CONSOLE_APP', '$$FLYOK_CONSOLE_APP$$');
 
-require_once FTSU_BOOTSTRAP;
-require_once FTSU_AUTOLOAD_PATH;
+require_once FLYOK_BOOTSTRAP;
+require_once FLYOK_AUTOLOAD_PATH;
 
 use Flyokai\Application\Application\ApplicationType;
 use Flyokai\Application\Bootstrap\Registry as BootstrapRegistry;
@@ -27,8 +27,8 @@ date_default_timezone_set('UTC');
 \Wtsergo\Misc\ProfilerFacade::setEnabled(false);
 
 $rootBootstrap = new RootBootstrap(
-    ApplicationType::from(FTSU_APP_TYPE),
-    FTSU_APP_NAME,
+    ApplicationType::from(FLYOK_APP_TYPE),
+    FLYOK_APP_NAME,
     BootstrapRegistry::modules(),
 );
 
@@ -37,10 +37,10 @@ $application = $rootBootstrap->bootstrapApplication();
 $application->start();
 
 /** @var CommandLoader $commandLoader */
-$commandLoader = $application->getContainer()->get(FTSU_COMMAND_LOADER);
+$commandLoader = $application->getContainer()->get(FLYOK_COMMAND_LOADER);
 
 /** @var ConsoleApplication $console */
-$console = $application->getContainer()->get(FTSU_CONSOLE_APP);
+$console = $application->getContainer()->get(FLYOK_CONSOLE_APP);
 $console->setCommandLoader($commandLoader);
 $console->run();
 
