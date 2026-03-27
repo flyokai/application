@@ -29,16 +29,16 @@ class DeployTuner implements Tuner
     public const CLUSTER_WORKER_FILE = 'cluster-worker-file';
 
     public const CONST_BP = 'BP';
-    public const CONST_ROOT_DIR = 'FTSU_BP';
-    public const CONST_BIN_DIR = 'FTSU_BIN_DIR';
-    public const CONST_CLUSTER_WORKER = 'FTSU_CLUSTER_WORKER';
-    public const CONST_BOOTSTRAP = 'FTSU_BOOTSTRAP';
-    public const CONST_STORAGE_DIR = 'FTSU_STORAGE_DIR';
-    public const CONST_VAR_DIR = 'FTSU_VAR_DIR';
-    public const CONST_TMP_DIR = 'FTSU_TMP_DIR';
-    public const CONST_VENDOR_PATH = 'FTSU_VENDOR_PATH';
-    public const CONST_AUTOLOAD_PATH = 'FTSU_AUTOLOAD_PATH';
-    public const CONST_CONFIG_FILE = 'FTSU_CONFIG_FILE';
+    public const CONST_ROOT_DIR = 'FLYOK_BP';
+    public const CONST_BIN_DIR = 'FLYOK_BIN_DIR';
+    public const CONST_CLUSTER_WORKER = 'FLYOK_CLUSTER_WORKER';
+    public const CONST_BOOTSTRAP = 'FLYOK_BOOTSTRAP';
+    public const CONST_STORAGE_DIR = 'FLYOK_STORAGE_DIR';
+    public const CONST_VAR_DIR = 'FLYOK_VAR_DIR';
+    public const CONST_TMP_DIR = 'FLYOK_TMP_DIR';
+    public const CONST_VENDOR_PATH = 'FLYOK_VENDOR_PATH';
+    public const CONST_AUTOLOAD_PATH = 'FLYOK_AUTOLOAD_PATH';
+    public const CONST_CONFIG_FILE = 'FLYOK_CONFIG_FILE';
 
     public static function constants(): array
     {
@@ -111,7 +111,7 @@ class DeployTuner implements Tuner
             mode: InputOption::VALUE_REQUIRED,
             description: 'Configuration file',
             default: false,
-            backupValue: fn (InputInterface $input) => $input->getOption(self::STORAGE_DIR).'/ftsu.config.json',
+            backupValue: fn (InputInterface $input) => $input->getOption(self::STORAGE_DIR).'/flyok.config.json',
             replaceExisting: true,
         ));
         $inputDefinition->addOption(new FileOption(
@@ -120,7 +120,7 @@ class DeployTuner implements Tuner
             mode: InputOption::VALUE_REQUIRED,
             description: 'Bootstrap file',
             default: false,
-            backupValue: fn (InputInterface $input) => $input->getOption(self::STORAGE_DIR).'/ftsu-bootstrap.php',
+            backupValue: fn (InputInterface $input) => $input->getOption(self::STORAGE_DIR).'/flyok-bootstrap.php',
             replaceExisting: true,
         ));
         $inputDefinition->addOption(new FileOption(
@@ -138,7 +138,7 @@ class DeployTuner implements Tuner
             mode: InputOption::VALUE_REQUIRED,
             description: 'Setup CLI file',
             default: false,
-            backupValue: fn (InputInterface $input) => $input->getOption(self::BIN_DIR).'/ftsu-setup',
+            backupValue: fn (InputInterface $input) => $input->getOption(self::BIN_DIR).'/flyok-setup',
             replaceExisting: true,
         ));
         $inputDefinition->addOption(new FileOption(
@@ -147,7 +147,7 @@ class DeployTuner implements Tuner
             mode: InputOption::VALUE_REQUIRED,
             description: 'Console  CLI file',
             default: false,
-            backupValue: fn (InputInterface $input) => $input->getOption(self::BIN_DIR).'/ftsu-console',
+            backupValue: fn (InputInterface $input) => $input->getOption(self::BIN_DIR).'/flyok-console',
             replaceExisting: true,
         ));
         $inputDefinition->addOption(new FileOption(
@@ -156,7 +156,7 @@ class DeployTuner implements Tuner
             mode: InputOption::VALUE_REQUIRED,
             description: 'Cluster  CLI file',
             default: false,
-            backupValue: fn (InputInterface $input) => $input->getOption(self::BIN_DIR).'/ftsu-cluster',
+            backupValue: fn (InputInterface $input) => $input->getOption(self::BIN_DIR).'/flyok-cluster',
             replaceExisting: true,
         ));
         return $state;

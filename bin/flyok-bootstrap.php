@@ -26,20 +26,20 @@
     if (!\defined('BP')) {
         \define('BP', \dirname($autoloadPath, 2));
     }
-    if (!defined('FTSU_BP')) {
-        \define('FTSU_BP', \dirname($autoloadPath, 2));
+    if (!defined('FLYOK_BP')) {
+        \define('FLYOK_BP', \dirname($autoloadPath, 2));
     }
     if (!\defined('VENDOR_PATH')) {
         \define('VENDOR_PATH', BP . '/app/etc/vendor_path.php');
     }
-    if (!\defined('FTSU_VENDOR_PATH')) {
-        \define('FTSU_VENDOR_PATH', \dirname($autoloadPath));
+    if (!\defined('FLYOK_VENDOR_PATH')) {
+        \define('FLYOK_VENDOR_PATH', \dirname($autoloadPath));
     }
-    if (!\defined('FTSU_AUTOLOAD_PATH')) {
-        \define('FTSU_AUTOLOAD_PATH', $autoloadPath);
+    if (!\defined('FLYOK_AUTOLOAD_PATH')) {
+        \define('FLYOK_AUTOLOAD_PATH', $autoloadPath);
     }
-    if (!\defined('FTSU_BIN_DIR')) {
-        \define('FTSU_BIN_DIR', __DIR__);
+    if (!\defined('FLYOK_BIN_DIR')) {
+        \define('FLYOK_BIN_DIR', __DIR__);
     }
 
     require $autoloadPath;

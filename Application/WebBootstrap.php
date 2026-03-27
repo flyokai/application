@@ -25,8 +25,8 @@ class WebBootstrap implements ModuleBootstrap, TypeWeb
     {
         $container = $application->getContainer();
         $routes = [
-            ['GET', 'ftsu-app/ping', $container->get(Controller\Ping::class)],
-            ['GET', 'ftsu-app/myip', $container->get(Controller\MyIp::class)],
+            ['GET', 'flyok-app/ping', $container->get(Controller\Ping::class)],
+            ['GET', 'flyok-app/myip', $container->get(Controller\MyIp::class)],
         ];
 
         /** @var ServerRunnerConfig $serverRunnerConfig */

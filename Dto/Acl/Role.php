@@ -2,14 +2,14 @@
 
 namespace Flyokai\Application\Dto\Acl;
 
-use Flyokai\DataMate\Fragile;
+use Flyokai\DataMate\Draft;
 use Flyokai\DataMate\HasAltId;
 use Flyokai\DataMate\HasIdDto;
 
-class Role implements HasIdDto, HasAltId, Fragile
+class Role implements HasIdDto, HasAltId, Draft
 {
     use RoleTrait;
-    use \Flyokai\DataMate\Helper\Fragile;
+    use \Flyokai\DataMate\Helper\Draft;
     private string $solidClassName = RoleSolid::class;
     /**
      * @param non-empty-string $name

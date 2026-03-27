@@ -7,15 +7,15 @@
 \define('DS', DIRECTORY_SEPARATOR);
 \define('BP', '$$BP$$');
 \define('VENDOR_PATH', BP . '/app/etc/vendor_path.php');
-\define('FTSU_BP', '$$FTSU_BP$$');
-\define('FTSU_BIN_DIR', '$$FTSU_BIN_DIR$$');
-\define('FTSU_CLUSTER_WORKER', '$$FTSU_CLUSTER_WORKER$$');
-\define('FTSU_STORAGE_DIR', '$$FTSU_STORAGE_DIR$$');
-\define('FTSU_VAR_DIR', '$$FTSU_VAR_DIR$$');
-\define('FTSU_TMP_DIR', '$$FTSU_TMP_DIR$$');
-\define('FTSU_VENDOR_PATH', '$$FTSU_VENDOR_PATH$$');
-\define('FTSU_AUTOLOAD_PATH', '$$FTSU_AUTOLOAD_PATH$$');
-\define('FTSU_CONFIG_FILE', '$$FTSU_CONFIG_FILE$$');
+\define('FLYOK_BP', '$$FLYOK_BP$$');
+\define('FLYOK_BIN_DIR', '$$FLYOK_BIN_DIR$$');
+\define('FLYOK_CLUSTER_WORKER', '$$FLYOK_CLUSTER_WORKER$$');
+\define('FLYOK_STORAGE_DIR', '$$FLYOK_STORAGE_DIR$$');
+\define('FLYOK_VAR_DIR', '$$FLYOK_VAR_DIR$$');
+\define('FLYOK_TMP_DIR', '$$FLYOK_TMP_DIR$$');
+\define('FLYOK_VENDOR_PATH', '$$FLYOK_VENDOR_PATH$$');
+\define('FLYOK_AUTOLOAD_PATH', '$$FLYOK_AUTOLOAD_PATH$$');
+\define('FLYOK_CONFIG_FILE', '$$FLYOK_CONFIG_FILE$$');
 
 use function Amp\Internal\formatStacktrace;
 

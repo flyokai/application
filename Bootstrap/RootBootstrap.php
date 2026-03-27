@@ -151,10 +151,10 @@ class RootBootstrap implements Bootstrap
      */
     public function bootstrapApplication(): Application
     {
-        if (defined('FTSU_CONFIG_FILE')) {
+        if (defined('FLYOK_CONFIG_FILE')) {
             $this->appConfig->mergeLocal(
                 // @phpstan-ignore-next-line
-                \Laminas\Config\Factory::fromFile(FTSU_CONFIG_FILE, true),
+                \Laminas\Config\Factory::fromFile(FLYOK_CONFIG_FILE, true),
                 true
             );
         }

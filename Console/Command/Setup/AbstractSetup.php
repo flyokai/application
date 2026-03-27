@@ -60,7 +60,7 @@ abstract class AbstractSetup extends Command
         $upgrade = $this->diContainer->get('upgrade:root');
         $upgrade->execute($context);
 
-        $storageDir = $this->getConstant('FTSU_STORAGE_DIR').'/setup';
+        $storageDir = $this->getConstant('FLYOK_STORAGE_DIR').'/setup';
         if (!is_dir($storageDir)) {
             mkdir($storageDir);
         }

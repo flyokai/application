@@ -80,7 +80,7 @@ class InitWatcher implements Execution
             useProcess: true
         );
 
-        array_unshift($workerArguments, FTSU_CLUSTER_WORKER);
+        array_unshift($workerArguments, FLYOK_CLUSTER_WORKER);
 
         $watcher = new ClusterWatcher(
             $workerArguments,
