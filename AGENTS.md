@@ -64,6 +64,65 @@ Main application framework module providing bootstrap lifecycle, HTTP server, CL
 - `DbStepHelper` factory for package-specific DB steps
 - Uses `BootstrapRegistry::compositionSorter()` for DB step ordering
 
+### Setup Command Parameter Architecture
+
+The `install` and `upgrade` commands collect their parameters from **InputDefinition tuners** — composable units registered across packages via DI config. This makes the parameter set extensible: any module can add its own parameters.
+
+#### Two Tuner Types Per Command
+
+Each setup command has two tuner compositions:
+
+1. **InputDefinition tuners** (`command:{install|upgrade}:definition:tuner`) — add `InputOption`s to the Symfony `InputDefinition`. These define *what* parameters exist (name, mode, description, default, validation).
+2. **Input tuners** (`command:{install|upgrade}:input:tuner`) — process/validate user input at runtime. These define *how* parameters are collected (required prompts, file validation, auto-generation).
+
+#### DI Registration Pattern
+
+In each package's `config/diconfig_setup.php`:
+
+```php
+'command:install:definition:tuner' => [
+    'items' => [
+        'my-key' => compositionItem(object(MyDefinitionTuner::class)),
+    ]
+],
+'command:install:input:tuner' => [
+    'items' => [
+        'my-key' => compositionItem(object(MyInputTuner::class)),
+    ]
+],
+```
+
+Items are merged across packages via `DiConfig::merge()`. The `TunerContainer` iterates them in composition order.
+
+#### Discovery: Finding All Parameters
+
+To find all parameters for `install` or `upgrade`:
+
+1. **Find all `diconfig_setup.php` files** that reference `command:install:definition:tuner`
+2. **Read the tuner classes** referenced in the `items` — each tuner's `tune()` method calls `$inputDefinition->addOption()` with `RequiredOption` or `FileOption` instances
+3. **Constants on the tuner class** name the parameter (e.g., `const DB_HOST = 'db-host'`)
+
+#### Option Types
+
+- **`RequiredOption`** (`Flyokai\SymfonyConsole\InputDefinition\RequiredOption`) — standard option. In interactive mode, prompts if missing. In non-interactive mode (`--no-interaction`), throws if missing and no default.
+- **`FileOption`** (`Flyokai\SymfonyConsole\InputDefinition\FileOption`) — extends RequiredOption, adds filesystem validation (`shouldExist`). In non-interactive mode, uses backup/default value silently.
+
+#### Input Handler Types
+
+Input tuners delegate to handlers in `Flyokai\SymfonyConsole\Input\Helper\`:
+
+- **`RequiredOptionHandler::handleOptions()`** — prompts interactively or throws in non-interactive mode
+- **`FilesystemOptionHandler::handleFileOptions()`** / `handleDirectoryOptions()` — validates paths, prompts for alternatives interactively
+- **Custom logic** (e.g., `CryptTuner`) — checks `$state->input->isInteractive()` directly, may auto-generate values
+
+#### Non-Interactive Mode (`--no-interaction` / `-n`)
+
+- Required options with no default and no value → exception
+- Required options with defaults → default used silently
+- File/directory options with backup values → backup used silently
+- `crypt-key` → auto-generated via `HashImpl::generateKey()`
+- Hidden-input options (`db-pass`, `ssl-pass`) → must be passed on command line
+
 ### Deployment Lifecycle
 
 **Initial install** uses the original vendor script `vendor/bin/flyok-setup` (→ `bin/flyok-setup` + `bin/flyok-bootstrap.php`). These discover paths relatively from their own `__DIR__`. Run: `vendor/bin/flyok-setup install`
@@ -87,6 +146,7 @@ Placeholder replacement: `$$FLYOK_BP$$`, `$$FLYOK_BOOTSTRAP$$`, `$$FLYOK_APP_TYP
 - **DB pools**: Implement `ConnectionPool`, configure alias
 - **ACL**: Add tuner to ACL builder composition
 - **Setup steps**: Call `addSetupDbPackageStep()` in setup DI config
+- **Setup parameters**: Add items to `command:install:definition:tuner` and `command:install:input:tuner` in `diconfig_setup.php`
 - **Repositories**: Register in `RepositoryContainer` compositions
 
 ## Gotchas
