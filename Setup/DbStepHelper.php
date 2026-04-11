@@ -58,6 +58,11 @@ class DbStepHelper
         return $this->context()->getInput()->isInteractive();
     }
 
+    public function getAdapter(): Adapter
+    {
+        return $this->adapter;
+    }
+
     protected function input(): InputInterface
     {
         return $this->context()->getInput();

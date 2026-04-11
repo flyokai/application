@@ -26,7 +26,6 @@ use Symfony\Component\Console\Application as ConsoleApplication;
 use Flyokai\Application\Console\Command\Setup\Install as InstallCommand;
 use Flyokai\Application\Console\Command\Setup\Upgrade as UpgradeCommand;
 use Flyokai\Application\Setup\Install\Init\InitConfig as InstallInitConfig;
-use Flyokai\Application\Setup\Install\Db\AclTables as InstallDbAclTables;
 use Flyokai\Application\Setup\Install\Prepare\DbStart as InstallPrepareDbStart;
 use Flyokai\Application\Setup\Install\Finalize\DeployAssets as InstallFinalizeDeployAssets;
 use Flyokai\Application\Setup\Install\Finalize\DbFinish as InstallFinalizeDbFinish;
@@ -126,7 +125,6 @@ $diConfig
             ->with('dbHelperFactory', $definition('setup:dbStepHelperFactory'))
         )
     ))
-    ->addDefinition("install:db:$currentPackage:aclTables", object(InstallDbAclTables::class))
     ->addSetupDbPackageStep($currentPackage)
     ->addCommandDefinitions('command:install', InstallCommand::class)
     ->addCommandDefinitions('command:upgrade', UpgradeCommand::class)
@@ -233,11 +231,6 @@ return [
                     object(UpgradeFinalizeFinish::class),
                     after: ['dbFinish']
                 ),
-            ]
-        ],
-        "install:db:$currentPackage" => [
-            'steps' => [
-                "aclTables" => compositionItem($definition("install:db:$currentPackage:aclTables")),
             ]
         ],
         /*"upgrade:db:$currentPackage" => [
