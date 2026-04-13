@@ -29,8 +29,10 @@ use Flyokai\Application\Application\Crypt\Hash as CryptHash;
 use Flyokai\Application\Application\Crypt\HashImpl as CryptHashImpl;
 use Flyokai\Application\Application\Cache as AppCache;
 use Flyokai\Application\Application\CacheImpl as AppCacheImpl;
+use Flyokai\Application\Application\DtoExtensionRegistry;
 use Flyokai\Application\Application\RepositoryContainer;
 use Flyokai\Application\Dto\Acl\Role as AclRoleDto;
+use Amp\Injector\Composition\CompositionOrdered;
 
 if (!defined('FLYOK_BP')) {
     throw new \RuntimeException('FLYOK_BP constant is not defined.');
@@ -51,6 +53,12 @@ $diConfig
     ->addService(CryptHashImpl::class, singleton(object(CryptHashImpl::class)))
     ->addService(JsonSerializer::class, singleton(value(JsonSerializer::withAssociativeArrays())))
     ->addService(AppCache::class, singleton(object(AppCacheImpl::class)))
+    ->addService(DtoExtensionRegistry::class, singleton(object(
+        DtoExtensionRegistry::class,
+        arguments(names()
+            ->with('extensions', compositionFactory(CompositionOrdered::selfFactory()))
+        )
+    )))
 ;
 
 $streamHandlerDefinition = singleton(object(
