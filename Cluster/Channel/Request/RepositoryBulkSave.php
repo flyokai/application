@@ -2,8 +2,8 @@
 
 namespace Flyokai\Application\Cluster\Channel\Request;
 
-use Wtsergo\AmpChannelDispatcher\Helper\RequestTrait;
-use Wtsergo\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\Helper\RequestTrait;
+use Flyokai\AmpChannelDispatcher\Request;
 
 class RepositoryBulkSave implements Request
 {

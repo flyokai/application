@@ -5,13 +5,13 @@ namespace Flyokai\Application\Cluster\Worker\Channel;
 use Amp\Injector\Meta\ParameterAttribute\FactoryParameter;
 use Amp\Injector\Meta\ParameterAttribute\ServiceParameter;
 use Psr\Log\LoggerInterface;
-use Wtsergo\AmpChannelDispatcher\DefaultErrorHandler;
-use Wtsergo\AmpChannelDispatcher\Dispatcher;
-use Wtsergo\AmpChannelDispatcher\Dispatcher\ContextFactory;
-use Wtsergo\AmpChannelDispatcher\Dispatcher\ContextFactoryImpl;
-use Wtsergo\AmpChannelDispatcher\ErrorHandler;
-use Wtsergo\AmpChannelDispatcher\Message;
-use Wtsergo\AmpChannelDispatcher\RequestHandler;
+use Flyokai\AmpChannelDispatcher\DefaultErrorHandler;
+use Flyokai\AmpChannelDispatcher\Dispatcher;
+use Flyokai\AmpChannelDispatcher\Dispatcher\ContextFactory;
+use Flyokai\AmpChannelDispatcher\Dispatcher\ContextFactoryImpl;
+use Flyokai\AmpChannelDispatcher\ErrorHandler;
+use Flyokai\AmpChannelDispatcher\Message;
+use Flyokai\AmpChannelDispatcher\RequestHandler;
 
 class MessageHandler implements \Flyokai\Application\Cluster\Worker\MessageHandler
 {

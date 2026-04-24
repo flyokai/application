@@ -7,9 +7,9 @@ use Amp\Cluster\ClusterWorker;
 use Amp\Cluster\ClusterWorkerMessage;
 use Amp\DeferredFuture;
 use Amp\Pipeline\ConcurrentIterator;
-use Wtsergo\AmpChannelDispatcher\DispatcherChannel as BaseDispatcherChannel;
-use Wtsergo\AmpChannelDispatcher\DispatcherException;
-use Wtsergo\AmpChannelDispatcher\Message;
+use Flyokai\AmpChannelDispatcher\DispatcherChannel as BaseDispatcherChannel;
+use Flyokai\AmpChannelDispatcher\DispatcherException;
+use Flyokai\AmpChannelDispatcher\Message;
 
 class DispatcherChannel implements BaseDispatcherChannel
 {

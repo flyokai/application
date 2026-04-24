@@ -2,8 +2,8 @@
 
 namespace Flyokai\Application\Cluster\Channel\Response;
 
-use Wtsergo\AmpChannelDispatcher\Response;
-use Wtsergo\AmpChannelDispatcher\Helper\ResponseTrait;
+use Flyokai\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\Helper\ResponseTrait;
 
 class Pong implements Response
 {

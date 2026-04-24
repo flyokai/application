@@ -4,11 +4,11 @@ namespace Flyokai\Application\Cluster\Channel;
 
 use Amp\Injector\Composition\Composition;
 use Amp\Injector\Composition\CompositionImpl;
-use Wtsergo\AmpChannelDispatcher\DefaultErrorHandler;
-use Wtsergo\AmpChannelDispatcher\ErrorHandler;
-use Wtsergo\AmpChannelDispatcher\Request;
-use Wtsergo\AmpChannelDispatcher\RequestHandler;
-use Wtsergo\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\DefaultErrorHandler;
+use Flyokai\AmpChannelDispatcher\ErrorHandler;
+use Flyokai\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\RequestHandler;
+use Flyokai\AmpChannelDispatcher\Response;
 
 class RootRequestHandler implements RequestHandler
 {

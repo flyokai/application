@@ -80,7 +80,7 @@ class DbConfigTuner implements Tuner
             shortcut: null,
             mode: InputOption::VALUE_REQUIRED,
             description: 'Database worker pool limit (for async PDO adapter)',
-            default: \Wtsergo\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool::DEFAULT_WORKER_LIMIT
+            default: \Flyokai\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool::DEFAULT_WORKER_LIMIT
         ));
         /*$inputDefinition->addOption(new RequiredOption(
             name: '',

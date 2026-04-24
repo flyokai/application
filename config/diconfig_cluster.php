@@ -154,7 +154,7 @@ return [
         ],
         WatcherMessageHandler::class => [
             'requestHandler' => $service(WatcherMessageRequestHandler::class),
-            'dispatcherFactory' => injectableFactory(\Wtsergo\AmpChannelDispatcher\Dispatcher::class)
+            'dispatcherFactory' => injectableFactory(\Flyokai\AmpChannelDispatcher\Dispatcher::class)
         ],
         WatcherMessageRequestHandler::class => [
             'handlers' => [

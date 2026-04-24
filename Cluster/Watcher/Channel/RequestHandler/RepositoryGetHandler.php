@@ -9,10 +9,10 @@ use Flyokai\Application\Cluster\Channel\Request\RepositoryGet;
 use Flyokai\Application\Cluster\Channel\Response\RepositoryEntity;
 use Flyokai\Application\Exception\EntityNotFoundException;
 use Flyokai\DataMate\InvalidEntity;
-use Wtsergo\AmpChannelDispatcher\ErrorResponse;
-use Wtsergo\AmpChannelDispatcher\Request;
-use Wtsergo\AmpChannelDispatcher\RequestHandler;
-use Wtsergo\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\ErrorResponse;
+use Flyokai\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\RequestHandler;
+use Flyokai\AmpChannelDispatcher\Response;
 
 class RepositoryGetHandler implements RequestHandler
 {

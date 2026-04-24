@@ -4,10 +4,10 @@ namespace Flyokai\Application\DB;
 
 use Amp\Mysql\MysqlConnectionPool;
 use Laminas\Db\Adapter\Adapter;
-use Wtsergo\LaminasDbDriverAmp\AmpDriver;
-use Wtsergo\LaminasDbDriverAmp\Connection as AmpConnection;
-use Wtsergo\LaminasDbDriverAmp\Platform as AmpPlatform;
-use function Wtsergo\LaminasDbDriverAmp\mysqlConnector;
+use Flyokai\LaminasDbDriverAmp\AmpDriver;
+use Flyokai\LaminasDbDriverAmp\Connection as AmpConnection;
+use Flyokai\LaminasDbDriverAmp\Platform as AmpPlatform;
+use function Flyokai\LaminasDbDriverAmp\mysqlConnector;
 
 class AmpConnectionPool implements ConnectionPool
 {

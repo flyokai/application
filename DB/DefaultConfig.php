@@ -5,8 +5,8 @@ namespace Flyokai\Application\DB;
 use Amp\Mysql\MysqlConfig;
 use Flyokai\Application\Application\Config as AppConfig;
 use Flyokai\Application\Application\Config\ConfigPile as AppConfigImpl;
-use Wtsergo\LaminasDbDriverAmp\Connection as AmpConnection;
-use Wtsergo\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool as AsyncPdoWorkerPool;
+use Flyokai\LaminasDbDriverAmp\Connection as AmpConnection;
+use Flyokai\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool as AsyncPdoWorkerPool;
 
 class DefaultConfig implements Config
 {

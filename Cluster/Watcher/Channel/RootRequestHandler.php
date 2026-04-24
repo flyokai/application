@@ -2,8 +2,8 @@
 
 namespace Flyokai\Application\Cluster\Watcher\Channel;
 
-use Wtsergo\AmpChannelDispatcher\Request;
-use Wtsergo\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\Response;
 
 class RootRequestHandler extends \Flyokai\Application\Cluster\Channel\RootRequestHandler
 {

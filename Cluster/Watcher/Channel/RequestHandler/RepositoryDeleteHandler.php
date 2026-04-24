@@ -8,11 +8,11 @@ use Flyokai\Application\Application\RepositoryContainer;
 use Flyokai\Application\Cluster\Channel\Request\RepositoryDelete;
 use Flyokai\Application\Exception\EntityNotFoundException;
 use Flyokai\DataMate\InvalidEntity;
-use Wtsergo\AmpChannelDispatcher\ErrorResponse;
-use Wtsergo\AmpChannelDispatcher\Request;
-use Wtsergo\AmpChannelDispatcher\RequestHandler;
-use Wtsergo\AmpChannelDispatcher\Response;
-use Wtsergo\AmpChannelDispatcher\SuccessResponse;
+use Flyokai\AmpChannelDispatcher\ErrorResponse;
+use Flyokai\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\RequestHandler;
+use Flyokai\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\SuccessResponse;
 
 class RepositoryDeleteHandler implements RequestHandler
 {

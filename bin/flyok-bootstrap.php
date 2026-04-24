@@ -45,7 +45,7 @@
     require $autoloadPath;
 
     date_default_timezone_set('UTC');
-    \Wtsergo\Misc\ProfilerFacade::setEnabled(false);
+    \Flyokai\Misc\ProfilerFacade::setEnabled(false);
 
 })();
 

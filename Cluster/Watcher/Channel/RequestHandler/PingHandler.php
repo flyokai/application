@@ -2,9 +2,9 @@
 
 namespace Flyokai\Application\Cluster\Watcher\Channel\RequestHandler;
 
-use Wtsergo\AmpChannelDispatcher\RequestHandler;
-use Wtsergo\AmpChannelDispatcher\Request;
-use Wtsergo\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\RequestHandler;
+use Flyokai\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\Response;
 use Flyokai\Application\Cluster\Channel\Response\Pong as PongResponse;
 
 class PingHandler implements RequestHandler

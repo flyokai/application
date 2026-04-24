@@ -3,11 +3,11 @@
 namespace Flyokai\Application\DB;
 
 use Laminas\Db\Adapter\Adapter;
-use Wtsergo\LaminasDbDriverAsync\AsyncMysqli\LinkPool;
-use Wtsergo\LaminasDbDriverAsync\AsyncMysqli\Driver as MysqliDriver;
+use Flyokai\LaminasDbDriverAsync\AsyncMysqli\LinkPool;
+use Flyokai\LaminasDbDriverAsync\AsyncMysqli\Driver as MysqliDriver;
 use Laminas\Db\Adapter\Platform\Mysql as MysqlPlatform;
-use Wtsergo\LaminasDbDriverAsync\AsyncMysqli\Connection as AsyncMysqliConnection;
-use Wtsergo\LaminasDbDriverAsync\AsyncMysqli\ParentConnection as AsyncMysqliParentConnection;
+use Flyokai\LaminasDbDriverAsync\AsyncMysqli\Connection as AsyncMysqliConnection;
+use Flyokai\LaminasDbDriverAsync\AsyncMysqli\ParentConnection as AsyncMysqliParentConnection;
 
 class AsyncMysqliConnectionPool implements ConnectionPool
 {

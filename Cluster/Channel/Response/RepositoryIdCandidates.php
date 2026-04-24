@@ -2,8 +2,8 @@
 
 namespace Flyokai\Application\Cluster\Channel\Response;
 
-use Wtsergo\AmpChannelDispatcher\Helper\ResponseTrait;
-use Wtsergo\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\Helper\ResponseTrait;
+use Flyokai\AmpChannelDispatcher\Response;
 
 class RepositoryIdCandidates implements Response
 {

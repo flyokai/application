@@ -9,7 +9,7 @@ use Amp\Injector\Meta\ParameterAttribute\ServiceParameter;
 use Amp\Serialization\JsonSerializer as SerializerJson;
 use Flyokai\Application\Cluster\Worker\Channel\MessageHandler as WorkerMessageHandler;
 use Flyokai\Application\Cluster\Channel\Request as ChannelRequest;
-use Wtsergo\AmpChannelDispatcher\DispatcherException;
+use Flyokai\AmpChannelDispatcher\DispatcherException;
 
 class ClusterPing implements \Amp\Http\Server\RequestHandler
 {

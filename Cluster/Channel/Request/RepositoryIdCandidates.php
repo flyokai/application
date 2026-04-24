@@ -3,8 +3,8 @@
 namespace Flyokai\Application\Cluster\Channel\Request;
 
 use Flyokai\DataMate\HasIdDto;
-use Wtsergo\AmpChannelDispatcher\Helper\RequestTrait;
-use Wtsergo\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\Helper\RequestTrait;
+use Flyokai\AmpChannelDispatcher\Request;
 
 class RepositoryIdCandidates implements Request
 {

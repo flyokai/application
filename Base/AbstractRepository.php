@@ -16,7 +16,7 @@ use Laminas\Db\Metadata\MetadataInterface;
 use Laminas\Db\ResultSet\ResultSet;
 use Laminas\Db\Sql;
 use Laminas\Db\TableGateway\TableGateway;
-use Wtsergo\LaminasDbBulkUpdate\Sql\InsertOnDuplicate;
+use Flyokai\LaminasDbBulkUpdate\Sql\InsertOnDuplicate;
 
 abstract class AbstractRepository
 {

@@ -6,9 +6,9 @@ use Flyokai\Application\Cluster\Channel\Request as ChannelRequest;
 use Flyokai\Application\Cluster\Channel\Response as ChannelResponse;
 use Flyokai\Application\Exception\EntityNotFoundException;
 use Flyokai\DataMate\HasIdDto;
-use Wtsergo\AmpChannelDispatcher\DispatcherException;
-use Wtsergo\AmpChannelDispatcher\ErrorResponse;
-use Wtsergo\AmpChannelDispatcher\SuccessResponse;
+use Flyokai\AmpChannelDispatcher\DispatcherException;
+use Flyokai\AmpChannelDispatcher\ErrorResponse;
+use Flyokai\AmpChannelDispatcher\SuccessResponse;
 
 /**
  * @template-covariant TDto

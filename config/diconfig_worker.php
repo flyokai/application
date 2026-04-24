@@ -88,7 +88,7 @@ return [
         ],
         WorkerMessageHandler::class => [
             'requestHandler' => $service(WorkerMessageRequestHandler::class),
-            'dispatcherFactory' => injectableFactory(\Wtsergo\AmpChannelDispatcher\Dispatcher::class)
+            'dispatcherFactory' => injectableFactory(\Flyokai\AmpChannelDispatcher\Dispatcher::class)
         ],
         WorkerMessageRequestHandler::class => [
             'handlers' => [

@@ -5,9 +5,9 @@ namespace Flyokai\Application\Cluster\Channel;
 use Amp\Pipeline\ConcurrentIterator;
 use Amp\Pipeline\Queue;
 use Revolt\EventLoop;
-use Wtsergo\AmpChannelDispatcher\DispatcherChannel as BaseDispatcherChannel;
-use Wtsergo\AmpChannelDispatcher\Dispatcher;
-use Wtsergo\AmpChannelDispatcher\DispatcherException;
+use Flyokai\AmpChannelDispatcher\DispatcherChannel as BaseDispatcherChannel;
+use Flyokai\AmpChannelDispatcher\Dispatcher;
+use Flyokai\AmpChannelDispatcher\DispatcherException;
 
 trait MessageHandlerTrait
 {

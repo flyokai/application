@@ -2,8 +2,8 @@
 
 namespace Flyokai\Application\Cluster\Channel\Request;
 
-use Wtsergo\AmpChannelDispatcher\Request;
-use Wtsergo\AmpChannelDispatcher\Helper\RequestTrait;
+use Flyokai\AmpChannelDispatcher\Request;
+use Flyokai\AmpChannelDispatcher\Helper\RequestTrait;
 
 class Ping implements Request
 {

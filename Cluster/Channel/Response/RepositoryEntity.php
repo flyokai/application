@@ -3,8 +3,8 @@
 namespace Flyokai\Application\Cluster\Channel\Response;
 
 use Flyokai\DataMate\HasIdDto;
-use Wtsergo\AmpChannelDispatcher\Helper\ResponseTrait;
-use Wtsergo\AmpChannelDispatcher\Response;
+use Flyokai\AmpChannelDispatcher\Helper\ResponseTrait;
+use Flyokai\AmpChannelDispatcher\Response;
 
 class RepositoryEntity implements Response
 {

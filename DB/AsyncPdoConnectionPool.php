@@ -3,10 +3,10 @@
 namespace Flyokai\Application\DB;
 
 use Laminas\Db\Adapter\Adapter;
-use Wtsergo\LaminasDbDriverAsync\AsyncPdo\Connection as AsyncPdoConnection;
-use Wtsergo\LaminasDbDriverAsync\AsyncPdo\Driver as AsyncPdoDriver;
-use Wtsergo\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool as AsyncPdoWorkerPool;
-use Wtsergo\LaminasDbDriverAsync\AsyncPdo\Platform as AsyncPdoPlatform;
+use Flyokai\LaminasDbDriverAsync\AsyncPdo\Connection as AsyncPdoConnection;
+use Flyokai\LaminasDbDriverAsync\AsyncPdo\Driver as AsyncPdoDriver;
+use Flyokai\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool as AsyncPdoWorkerPool;
+use Flyokai\LaminasDbDriverAsync\AsyncPdo\Platform as AsyncPdoPlatform;
 
 class AsyncPdoConnectionPool implements ConnectionPool
 {
