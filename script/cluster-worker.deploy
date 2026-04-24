@@ -18,7 +18,7 @@ use Symfony\Component\Console\Application as ConsoleApplication;
 use Flyokai\Application\Console\CommandLoader;
 
 date_default_timezone_set('UTC');
-\Wtsergo\Misc\ProfilerFacade::setEnabled(false);
+\Flyokai\Misc\ProfilerFacade::setEnabled(false);
 
 //[$arguments, $workerArguments] = CliArgumentParser::parseArguments($args, $argc, $argv, false);
 
@@ -31,7 +31,7 @@ try {
     set_error_handler([$handler, 'handler']);
 
     date_default_timezone_set('UTC');
-    \Wtsergo\Misc\ProfilerFacade::setEnabled(false);
+    \Flyokai\Misc\ProfilerFacade::setEnabled(false);
 
     $rootBootstrap = new RootBootstrap(
         ApplicationType::Worker,

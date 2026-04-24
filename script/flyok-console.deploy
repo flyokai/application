@@ -24,7 +24,7 @@ $handler = new \Flyokai\Application\ErrorHandler;
 set_error_handler([$handler, 'handler']);
 
 date_default_timezone_set('UTC');
-\Wtsergo\Misc\ProfilerFacade::setEnabled(false);
+\Flyokai\Misc\ProfilerFacade::setEnabled(false);
 
 $rootBootstrap = new RootBootstrap(
     ApplicationType::from(FLYOK_APP_TYPE),
