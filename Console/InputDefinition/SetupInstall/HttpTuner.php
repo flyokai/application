@@ -112,7 +112,8 @@ class HttpTuner implements Tuner
             backupValue: $this->appConfig->get(ConfigPath::SSL_CERT),
             questionAmplifiers: [
                 'input' => [
-                    'validatorFactory' => CryptKeyValidator::createValidatorFactory(self::SSL_PASS)
+                    // Public certificate — skip the strict 600/640/660 mode check.
+                    'validatorFactory' => CryptKeyValidator::createValidatorFactory(self::SSL_PASS, keyPermissionsCheck: false)
                 ],
             ],
             shouldExist: true
@@ -126,6 +127,7 @@ class HttpTuner implements Tuner
             backupValue: $this->appConfig->get(ConfigPath::SSL_KEY),
             questionAmplifiers: [
                 'input' => [
+                    // Private key — strict permissions enforced (default).
                     'validatorFactory' => CryptKeyValidator::createValidatorFactory(self::SSL_PASS)
                 ],
             ],

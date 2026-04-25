@@ -101,7 +101,10 @@ class ServerBuilderImpl implements ServerBuilder
             }
         }
         if (empty($this->addressList)) {
-            throw InvalidStateException::fromParameter('addressList');
+            throw InvalidStateException::withHelp(
+                'addressList',
+                'No HTTP listen address configured. Set "http.address.default" or "http.socket.default" in storage/flyok.config.json (e.g. "0.0.0.0:8080" or a unix socket path), or pass --http-address / --http-socket during install.'
+            );
         }
     }
 

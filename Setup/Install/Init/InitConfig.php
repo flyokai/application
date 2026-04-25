@@ -49,5 +49,36 @@ class InitConfig extends AbstractStep
         foreach ($configInputOptions as $optionName => $cfgPath) {
             $this->appConfig->set($cfgPath, (string)$input->getOption($optionName));
         }
+
+        // If neither --http-address nor --http-socket was provided, derive the
+        // listen address from --base-url. Without this, the cluster workers fail
+        // with "ServerBuilder: missing required parameter 'addressList'".
+        $httpAddress = (string)$this->appConfig->get(ConfigPath::HTTP_ADDRESS);
+        $httpSocket  = (string)$this->appConfig->get(ConfigPath::HTTP_SOCKET);
+        $baseUrl     = (string)$this->appConfig->get(ConfigPath::BASE_URL);
+        if ($httpAddress === '' && $httpSocket === '' && $baseUrl !== '') {
+            $derived = self::deriveListenAddress($baseUrl);
+            if ($derived !== null) {
+                $this->appConfig->set(ConfigPath::HTTP_ADDRESS, $derived);
+            }
+        }
+    }
+
+    /**
+     * Turn a base-url like "http://localhost:8080" into a listen address
+     * like "0.0.0.0:8080". Hostnames that resolve to localhost are normalised
+     * to 0.0.0.0 so the server is reachable from outside.
+     */
+    private static function deriveListenAddress(string $baseUrl): ?string
+    {
+        $parts = parse_url($baseUrl);
+        if ($parts === false || empty($parts['host'])) {
+            return null;
+        }
+        $host = $parts['host'];
+        $listenHost = ($host === 'localhost' || $host === '127.0.0.1' || $host === '::1') ? '0.0.0.0' : $host;
+        $scheme = strtolower($parts['scheme'] ?? 'http');
+        $port = (int)($parts['port'] ?? ($scheme === 'https' ? 443 : 80));
+        return $listenHost . ':' . $port;
     }
 }
