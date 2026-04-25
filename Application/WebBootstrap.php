@@ -12,6 +12,7 @@ use Flyokai\Application\Controller;
 use Flyokai\Application\Http\RouterBuilder;
 use Flyokai\Application\Http\ServerBuilder;
 use Flyokai\Application\Http\ServerRunner\Config as ServerRunnerConfig;
+1use Flyokai\Application\Http\WebRouteRegistry;
 use Flyokai\Application\Bootstrap\Type\Web as TypeWeb;
 
 class WebBootstrap implements ModuleBootstrap, TypeWeb
@@ -19,15 +20,15 @@ class WebBootstrap implements ModuleBootstrap, TypeWeb
     public function init(RootBootstrap $rootBootstrap): void
     {
         $rootBootstrap->addDiConfigFile(__DIR__ . '/../config/diconfig_web.php', $this);
+        $rootBootstrap->addWebRoutes([
+            ['GET', 'flyok-app/ping', Controller\Ping::class],
+            ['GET', 'flyok-app/myip', Controller\MyIp::class],
+        ]);
     }
 
     public function bootstrap(AmpApplication $application): void
     {
         $container = $application->getContainer();
-        $routes = [
-            ['GET', 'flyok-app/ping', $container->get(Controller\Ping::class)],
-            ['GET', 'flyok-app/myip', $container->get(Controller\MyIp::class)],
-        ];
 
         /** @var ServerRunnerConfig $serverRunnerConfig */
         $serverRunnerConfig = $container->get('httpServerRunner:config:default');
@@ -41,10 +42,17 @@ class WebBootstrap implements ModuleBootstrap, TypeWeb
         /** @var RouterBuilder $routerBuilder */
         $routerBuilder = $container->get('httpRouterBuilder:default');
 
+        /** @var WebRouteRegistry $routeRegistry */
+        $routeRegistry = $container->get('webRouteRegistry:default');
+
         $this->setupHttpBuilders($serverBuilder, $routerBuilder, $logger);
 
-        foreach ($routes as $route) {
-            $routerBuilder->addRoute(...$route);
+        foreach ($routeRegistry->routes() as $route) {
+            $routerBuilder->addRoute(
+                $route['method'],
+                $route['uri'],
+                $container->get($route['controller'])
+            );
         }
 
         $serverRunnerConfig->tune(

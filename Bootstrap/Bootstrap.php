@@ -5,6 +5,7 @@ namespace Flyokai\Application\Bootstrap;
 use CuyZ\Valinor\Mapper\MappingError;
 use Flyokai\Application\Application\ApplicationType;
 use Flyokai\Application\Di\DiConfig as DiConfig;
+use Flyokai\Application\Http\WebRouteRegistry;
 use Laminas\Config\Config as LaminasConfig;
 use Flyokai\Application\Di\DiException;
 
@@ -70,4 +71,16 @@ interface Bootstrap
      * @return array<non-empty-string, ModuleBootstrap>
      */
     public function getModules(): array;
+
+    /**
+     * Register web routes and auto-register their controller classes as DI definitions.
+     *
+     * @param iterable<array{0: string|string[], 1: string, 2: class-string}> $routes
+     * @return self
+     *
+     * @throws DiException
+     */
+    public function addWebRoutes(iterable $routes): self;
+
+    public function getWebRouteRegistry(): WebRouteRegistry;
 }

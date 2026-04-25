@@ -17,6 +17,9 @@ use Flyokai\Application\Di\DiConfig as DiConfig;
 use Flyokai\Application\Application\Config as AppConfig;
 use Flyokai\Application\Application\Config\ConfigPile;
 use Flyokai\Application\Di\DiException;
+use Flyokai\Application\Di\DefinitionExistException;
+use Flyokai\Application\Http\WebRouteRegistry;
+use function Amp\Injector\object;
 use function Amp\Injector\any;
 use function Amp\Injector\names;
 use function Amp\Injector\runtimeTypes;
@@ -242,6 +245,37 @@ class RootBootstrap implements Bootstrap
     {
         $this->loadModules();
         return $this->loadedModules;
+    }
+
+    protected ?WebRouteRegistry $webRouteRegistry = null;
+
+    public function getWebRouteRegistry(): WebRouteRegistry
+    {
+        if ($this->webRouteRegistry === null) {
+            $this->webRouteRegistry = new WebRouteRegistry();
+            $this->diConfig->addService(
+                'webRouteRegistry:default',
+                singleton(value($this->webRouteRegistry))
+            );
+        }
+        return $this->webRouteRegistry;
+    }
+
+    public function addWebRoutes(iterable $routes): self
+    {
+        $registry = $this->getWebRouteRegistry();
+        foreach ($routes as $route) {
+            [$method, $uri, $controllerClass] = $route;
+            $registry->addRoute($method, $uri, $controllerClass);
+            try {
+                $this->diConfig->addDefinition(
+                    $controllerClass,
+                    singleton(object($controllerClass))
+                );
+            } catch (DefinitionExistException) {
+            }
+        }
+        return $this;
     }
 
 }

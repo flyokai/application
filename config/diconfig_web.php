@@ -3,7 +3,6 @@
 /** @var \Flyokai\Application\Bootstrap\RootBootstrap $rootBootstrap */
 /** @var \Flyokai\Application\Bootstrap\ModuleBootstrap $moduleBootstrap */
 
-use Flyokai\Application\Controller;
 use Flyokai\Application\Http\Controller\Authorization as ControllerAuth;
 use Flyokai\Application\Http\Controller\Authorization\AyeAuth as ControllerAuthImpl;
 use Flyokai\Application\Http\Controller\HandlerGuard as ControllerGuard;
@@ -33,8 +32,6 @@ return [
     ],
 
     'definitions' => [
-        Controller\Ping::class => object(Controller\Ping::class),
-        Controller\MyIp::class => object(Controller\MyIp::class),
     ],
 
     'runtimeDefinitions' => [
