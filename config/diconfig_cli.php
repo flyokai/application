@@ -11,6 +11,7 @@ use Flyokai\Application\Console\Command\Http\ServerStart as HttpServerStartComma
 use Flyokai\Application\Console\Command\Http\ServerRestart as HttpServerRestartCommand;
 use Flyokai\Application\Console\Command\Http\ServerStop as HttpServerStopCommand;
 use Flyokai\Application\Console\Command\Ping as PingCommand;
+use Flyokai\Application\Console\Command\Doctor as DoctorCommand;
 use function Amp\Injector\{arguments, definitions, names, object, singleton, value};
 use function Amp\Injector\{injectableFactory, compositionFactory, compositionItem};
 use Flyokai\Application\Console\InputDefinition\AclRoleCreate\BaseTuner as AclRoleCreateDefinitionBaseTuner;
@@ -44,6 +45,7 @@ return [
                 'acl:role:create' => $definition('command:acl-role-create'),
                 'acl:role:delete' => $definition('command:acl-role-delete'),
                 'ping' => injectableFactory(PingCommand::class,),
+                'doctor' => injectableFactory(DoctorCommand::class,),
             ]
         ],
 
