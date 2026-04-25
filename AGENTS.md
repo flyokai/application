@@ -1,5 +1,7 @@
 # flyokai/application
 
+> User docs → [`README.md`](README.md) · Agent quick-ref → [`CLAUDE.md`](CLAUDE.md) · Agent deep dive → [`AGENTS.md`](AGENTS.md)
+
 Main application framework module providing bootstrap lifecycle, HTTP server, CLI integration, database connection pooling, ACL, and DI configuration.
 
 ## Key Abstractions
