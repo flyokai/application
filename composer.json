@@ -3,7 +3,7 @@
     "description": "Flyokai Amphp Application",
     "require": {
         "php": "^8.1",
-        "flyokai/data-mate": "<1",
+        "flyokai/data-mate": "^1",
         "flyokai/symfony-console": "<1",
         "flyokai/laminas-db-driver-async": "<1",
         "flyokai/laminas-db-driver-amp": "<1",
