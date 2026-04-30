@@ -84,7 +84,7 @@ class Registry
      * @param string $package
      * @return array<string, int>|int|null
      */
-    public static function index(string $package=null): array|int|null
+    public static function index(?string $package=null): array|int|null
     {
         if (self::$index === null) {
             throw new \RuntimeException('Modules not prepared');
