@@ -31,6 +31,16 @@ class RootRequestHandler implements RequestHandler
                 request: $request
             );
         }
-        return $this->handlers->offsetGet($requestClass)->handleRequest($request);
+        try {
+            return $this->handlers->offsetGet($requestClass)->handleRequest($request);
+        } finally {
+            // Mirror HandlerGuardImpl: force refcount-cycle collection so the LinkPool's
+            // PooledLink (held inside the repository's Adapter → Driver → Connection chain)
+            // gets destructed promptly. Without this, channel-side repository calls (the
+            // master serves cached `*Cached->get()` lookups from workers) accumulate
+            // links until the pool saturates and wedges. Identified by [link-pool]
+            // LEAK_TRACE pointing at RepositoryGetHandler / *RepositoryCached.
+            \gc_collect_cycles();
+        }
     }
 }

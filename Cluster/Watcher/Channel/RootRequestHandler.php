@@ -9,6 +9,7 @@ class RootRequestHandler extends \Flyokai\Application\Cluster\Channel\RootReques
 {
     public function handleRequest(Request $request): Response
     {
+        // gc_collect_cycles() runs inside parent::handleRequest()'s finally — no need here.
         $response = parent::handleRequest($request);
         $response->setAttribute('worker', $request->getAttribute('worker'));
         return $response;
