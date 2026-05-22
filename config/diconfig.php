@@ -11,6 +11,7 @@ use function Amp\Injector\{arguments, definitions, names, object, singleton, val
 use function Amp\Injector\{injectableFactory, compositionFactory, compositionItem};
 use Monolog\Processor\PsrLogMessageProcessor;
 use Flyokai\Application\DB\ConnectionPool;
+use Flyokai\ApplicationCore\DB\ConnectionPool as CoreConnectionPool;
 use Flyokai\Application\DB\AmpConnectionPool;
 use Flyokai\Application\DB\AsyncPdoConnectionPool;
 use Flyokai\Application\DB\AsyncMysqliConnectionPool;
@@ -81,6 +82,7 @@ return [
         //ConnectionPool::class => AmpConnectionPool::class,
         //ConnectionPool::class => AsyncPdoConnectionPool::class,
         ConnectionPool::class => AsyncMysqliConnectionPool::class,
+        CoreConnectionPool::class => AsyncMysqliConnectionPool::class,
         //ConnectionPool::class => TwoLevelConnectionPool::class,
         AclRoleManagement::class => AclRoleManagementImpl::class,
         AclRoleRepository::class => AclRoleRepositoryImpl::class,

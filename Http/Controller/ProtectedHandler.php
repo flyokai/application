@@ -1,8 +1,6 @@
 <?php
 
-namespace Flyokai\Application\Http\Controller;
-
-interface ProtectedHandler
-{
-    public function resourceId(): string;
-}
+class_alias(
+    \Flyokai\ApplicationCore\Http\Controller\ProtectedHandler::class,
+    \Flyokai\Application\Http\Controller\ProtectedHandler::class
+);
