@@ -5,6 +5,7 @@ namespace Flyokai\Application\Application;
 class ConfigPath
 {
     public const BASE_URL = 'url/base';
+    public const DB_ACTIVE = 'db/connection/active';
     public const DB_PORT = 'db/connection/default/port';
     public const DB_HOST = 'db/connection/default/hostname';
     public const DB_USER = 'db/connection/default/username';

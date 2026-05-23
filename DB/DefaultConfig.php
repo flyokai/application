@@ -11,6 +11,10 @@ use Flyokai\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool as AsyncPdoWorkerPool;
 class DefaultConfig implements Config
 {
     public const DEFAULT_POOL_SIZE = 500;
+    public const DEFAULT_CONNECTION_NAME = 'default';
+
+    private string $activeConnectionName;
+
     /**
      * @param AppConfigImpl $appConfig
      * @param array<string, mixed> $options
@@ -24,14 +28,32 @@ class DefaultConfig implements Config
         protected array $connectorOptions = [],
     )
     {
+        // Honor db/connection/active selector (added Phase 9 of marketplace-local-split
+        // so the cluster can be flipped between its own DB and the Shopware DB without
+        // editing the connection block). Missing/empty → fall back to "default".
+        $active = $this->appConfig->get('db/connection/active');
+        $this->activeConnectionName = is_string($active) && $active !== ''
+            ? $active
+            : self::DEFAULT_CONNECTION_NAME;
+
         if (!array_key_exists("max_connections", $this->poolOptions)) {
-            $this->poolOptions["max_connections"] = $this->appConfig->get('db/connection/default/max_connections')
+            $this->poolOptions["max_connections"] = $this->appConfig->get($this->path('max_connections'))
                 ?? self::DEFAULT_POOL_SIZE;
         }
         if (!array_key_exists("worker_limit", $this->poolOptions)) {
-            $this->poolOptions["worker_limit"] = $this->appConfig->get('db/connection/default/worker_limit')
+            $this->poolOptions["worker_limit"] = $this->appConfig->get($this->path('worker_limit'))
                 ?? AsyncPdoWorkerPool::DEFAULT_WORKER_LIMIT;
         }
+    }
+
+    public function activeConnectionName(): string
+    {
+        return $this->activeConnectionName;
+    }
+
+    private function path(string $leaf): string
+    {
+        return 'db/connection/' . $this->activeConnectionName . '/' . $leaf;
     }
 
     protected ?MysqlConfig $mysqlConfig = null;
@@ -39,11 +61,11 @@ class DefaultConfig implements Config
     {
         if ($this->mysqlConfig === null) {
             $this->mysqlConfig = new MysqlConfig(
-                $this->appConfig->get('db/connection/default/hostname'),
-                $this->appConfig->get('db/connection/default/port') ?? MysqlConfig::DEFAULT_PORT,
-                $this->appConfig->get('db/connection/default/username'),
-                $this->appConfig->get('db/connection/default/password'),
-                $this->appConfig->get('db/connection/default/database'),
+                $this->appConfig->get($this->path('hostname')),
+                $this->appConfig->get($this->path('port')) ?? MysqlConfig::DEFAULT_PORT,
+                $this->appConfig->get($this->path('username')),
+                $this->appConfig->get($this->path('password')),
+                $this->appConfig->get($this->path('database')),
                 null,
                 $this->options['charset'] ?? MysqlConfig::DEFAULT_CHARSET,
                 $this->options['collate'] ?? MysqlConfig::DEFAULT_COLLATE,
