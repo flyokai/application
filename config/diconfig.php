@@ -12,12 +12,17 @@ use function Amp\Injector\{injectableFactory, compositionFactory, compositionIte
 use Monolog\Processor\PsrLogMessageProcessor;
 use Flyokai\Application\DB\ConnectionPool;
 use Flyokai\ApplicationCore\DB\ConnectionPool as CoreConnectionPool;
+use Flyokai\Application\DB\InfraConnectionPool;
+use Flyokai\ApplicationCore\DB\InfraConnectionPool as CoreInfraConnectionPool;
 use Flyokai\Application\DB\AmpConnectionPool;
 use Flyokai\Application\DB\AsyncPdoConnectionPool;
 use Flyokai\Application\DB\AsyncMysqliConnectionPool;
+use Flyokai\Application\DB\InfraAsyncMysqliConnectionPool;
 use Flyokai\Application\DB\TwoLevelConnectionPool;
 use Flyokai\Application\DB\Config as DbConfig;
 use Flyokai\Application\DB\DefaultConfig as DefaultDbConfig;
+use Flyokai\Application\DB\InfraConfig;
+use Flyokai\Application\DB\InfraDefaultConfig;
 use Psr\Log\LoggerInterface;
 use Flyokai\Application\Application\Logger\StreamHandler as LoggerStreamHandler;
 use Flyokai\Application\Application\Logger as ApplicationLogger;
@@ -44,9 +49,11 @@ $service = $diConfig->getService(...);
 $definition = $diConfig->getDefinition(...);
 $diConfig
     ->addService(DbConfig::class, singleton(object(DefaultDbConfig::class)))
+    ->addService(InfraConfig::class, singleton(object(InfraDefaultConfig::class)))
     ->addService(AmpConnectionPool::class, singleton(object(AmpConnectionPool::class)))
     ->addService(AsyncPdoConnectionPool::class, singleton(object(AsyncPdoConnectionPool::class)))
     ->addService(AsyncMysqliConnectionPool::class, singleton(object(AsyncMysqliConnectionPool::class)))
+    ->addService(InfraAsyncMysqliConnectionPool::class, singleton(object(InfraAsyncMysqliConnectionPool::class)))
     ->addService(TwoLevelConnectionPool::class, singleton(object(TwoLevelConnectionPool::class)))
     ->addService(AclRoleRepositoryImpl::class, singleton(object(AclRoleRepositoryImpl::class)))
     ->addService(AclRoleManagementImpl::class, singleton(object(AclRoleManagementImpl::class)))
@@ -83,6 +90,10 @@ return [
         //ConnectionPool::class => AsyncPdoConnectionPool::class,
         ConnectionPool::class => AsyncMysqliConnectionPool::class,
         CoreConnectionPool::class => AsyncMysqliConnectionPool::class,
+        // Cluster's own `flyok_*` infra DB — independent of db.connection.active. See
+        // Flyokai\ApplicationCore\DB\InfraConnectionPool for the rationale.
+        InfraConnectionPool::class => InfraAsyncMysqliConnectionPool::class,
+        CoreInfraConnectionPool::class => InfraAsyncMysqliConnectionPool::class,
         //ConnectionPool::class => TwoLevelConnectionPool::class,
         AclRoleManagement::class => AclRoleManagementImpl::class,
         AclRoleRepository::class => AclRoleRepositoryImpl::class,

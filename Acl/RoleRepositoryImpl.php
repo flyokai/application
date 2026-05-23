@@ -5,7 +5,7 @@ namespace Flyokai\Application\Acl;
 use Amp\Injector\Meta\ParameterAttribute\ServiceParameter;
 use CuyZ\Valinor\MapperBuilder;
 use Flyokai\Application\Base\AbstractRepository;
-use Flyokai\Application\DB\ConnectionPool;
+use Flyokai\Application\DB\InfraConnectionPool;
 use Flyokai\Application\Dto\Acl\Role;
 use Flyokai\Application\Dto\Acl\RoleSolid;
 use Flyokai\Application\Setup\TableName;
@@ -15,7 +15,7 @@ class RoleRepositoryImpl extends AbstractRepository implements RoleRepository
 {
     public function __construct(
         #[ServiceParameter] private AclProvider $aclProvider,
-        #[ServiceParameter] ConnectionPool $connectionPool,
+        #[ServiceParameter] InfraConnectionPool $connectionPool,
         MapperBuilder $mapperBuilder = new MapperBuilder
     ) {
         parent::__construct($connectionPool, $mapperBuilder);

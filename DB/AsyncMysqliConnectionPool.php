@@ -13,13 +13,15 @@ class AsyncMysqliConnectionPool implements ConnectionPool
 {
     public const DEFAULT_POOL_LIMIT = 200;
     protected \Closure $linkFactory;
-    // Class-level (not instance-level) so all AsyncMysqliConnectionPool instances in this worker
-    // share the same LinkPool. The DI alias `ConnectionPool::class => AsyncMysqliConnectionPool::class`
-    // produces a separate singleton key, so multiple injection sites end up with different
-    // instances of this class. The original code relied on a function-local `static $pool`
-    // for this reason; we keep that semantics via a self::$sharedPool but expose it for
-    // diagnostics (debugSnapshot).
-    protected static ?LinkPool $sharedPool = null;
+    // Class-level (not instance-level) so multiple injection sites that resolve to the same
+    // logical DB share one LinkPool. The DI alias `ConnectionPool::class => AsyncMysqliConnectionPool::class`
+    // produces a separate singleton key from `AsyncMysqliConnectionPool::class` itself, so
+    // those two sites otherwise end up with different instances of this class — the original
+    // code papered over that with a function-local `static $pool`. The array is keyed by
+    // host:port:database:user so the data-plane pool and the InfraAsyncMysqliConnectionPool
+    // (different DB) maintain independent LinkPools instead of cross-poisoning the shared one.
+    /** @var array<string, LinkPool> */
+    protected static array $sharedPools = [];
     public function __construct(protected Config $config)
     {
         $this->linkFactory = $this->linkFactory(...);
@@ -56,43 +58,57 @@ class AsyncMysqliConnectionPool implements ConnectionPool
 
     private static function dumpAcquireTrace(): void
     {
-        $snapshot = self::$sharedPool?->snapshot();
-        $trace = self::$sharedPool?->acquireTrace() ?? [];
-        error_log(sprintf(
-            '[link-pool] DUMP pid=%d snapshot=%s',
-            getmypid(),
-            json_encode($snapshot),
-        ));
-        foreach ($trace as $serial => $entry) {
+        foreach (self::$sharedPools as $key => $pool) {
+            $snapshot = $pool->snapshot();
+            $trace = $pool->acquireTrace();
             error_log(sprintf(
-                '[link-pool] DUMP pid=%d serial=%d age=%.1fs fiber=%d trace=%s',
+                '[link-pool] DUMP pid=%d key=%s snapshot=%s',
                 getmypid(),
-                $serial,
-                $entry['age_s'],
-                $entry['fiber_id'],
-                $entry['trace'],
+                $key,
+                json_encode($snapshot),
             ));
+            foreach ($trace as $serial => $entry) {
+                error_log(sprintf(
+                    '[link-pool] DUMP pid=%d key=%s serial=%d age=%.1fs fiber=%d trace=%s',
+                    getmypid(),
+                    $key,
+                    $serial,
+                    $entry['age_s'],
+                    $entry['fiber_id'],
+                    $entry['trace'],
+                ));
+            }
         }
     }
 
     /**
-     * Debug-only — returns the underlying LinkPool's current stats, or null if no pool exists yet
-     * in this worker. Consumed by the /_flyok-debug/pool-state HTTP endpoint.
+     * Debug-only — returns this instance's LinkPool stats, or null if it hasn't lazily
+     * instantiated yet. Consumed by the /_flyok-debug/pool-state HTTP endpoint.
      * @return array<string, int>|null
      */
     public function debugSnapshot(): ?array
     {
-        return self::$sharedPool?->snapshot();
+        return (self::$sharedPools[$this->poolKey()] ?? null)?->snapshot();
     }
 
     /**
-     * Debug-only — returns the per-acquire trace map for the underlying LinkPool. Each entry
+     * Debug-only — returns the per-acquire trace map for this instance's LinkPool. Each entry
      * has the call site that acquired the link and how long it's been held. Used to find leaks.
      * @return array<int, array{age_s: float, fiber_id: int, trace: string}>|null
      */
     public function debugAcquireTrace(): ?array
     {
-        return self::$sharedPool?->acquireTrace();
+        return (self::$sharedPools[$this->poolKey()] ?? null)?->acquireTrace();
+    }
+
+    /**
+     * Stable identity for the underlying LinkPool: same DB coords ⇒ shared pool.
+     * Distinct DBs (data-plane vs infra) ⇒ separate pools.
+     */
+    private function poolKey(): string
+    {
+        $mc = $this->config->mysqlConfig();
+        return $mc->getHost() . ':' . $mc->getPort() . '/' . $mc->getDatabase() . '@' . $mc->getUser();
     }
 
     public function linkFactory(): AsyncMysqliParentConnection
@@ -114,11 +130,14 @@ class AsyncMysqliConnectionPool implements ConnectionPool
 
     public function createConnection(): Adapter
     {
-        self::$sharedPool ??= new LinkPool(
-            linkFactory: $this->linkFactory,
-            limit: $this->config->poolOptions()['max_connections'] ?? DefaultConfig::DEFAULT_POOL_SIZE
-        );
-        $connection = new AsyncMysqliConnection(self::$sharedPool->getLink());
+        $key = $this->poolKey();
+        if (!isset(self::$sharedPools[$key])) {
+            self::$sharedPools[$key] = new LinkPool(
+                linkFactory: $this->linkFactory,
+                limit: $this->config->poolOptions()['max_connections'] ?? DefaultConfig::DEFAULT_POOL_SIZE
+            );
+        }
+        $connection = new AsyncMysqliConnection(self::$sharedPools[$key]->getLink());
         $driver = new MysqliDriver($connection);
         $platform = new MysqlPlatform($driver);
         $adapter = new Adapter($driver, $platform);
