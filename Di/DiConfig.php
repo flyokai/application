@@ -15,7 +15,7 @@ use CuyZ\Valinor\Mapper\TreeMapper;
 use CuyZ\Valinor\MapperBuilder;
 use Flyokai\Application\Console\AbstractCommand;
 use Flyokai\Application\Console\InputDefinition\SymfonyBuilder as InputDefinitionBuilder;
-use Flyokai\Application\Setup\StepContainer;
+use Flyokai\ApplicationCore\Setup\StepContainer;
 use Flyokai\Generic\ExecutionContainer;
 use Flyokai\Generic\TunerContainer;
 use function Amp\Injector\arguments;

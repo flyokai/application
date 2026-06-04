@@ -124,7 +124,7 @@ class Doctor extends Command
         try {
             /** @var object $discovery */
             $discovery = new $discoveryClass();
-            $declared  = $discovery->discover();
+            $declared  = $discovery->discoverFromModules(\Flyokai\Application\Bootstrap\Registry::modules());
 
             $tableCount = count($declared->tables);
             $output->writeln(sprintf('  Discovered %d #[Table]-tagged DTO(s).', $tableCount));

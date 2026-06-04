@@ -3,7 +3,7 @@
 namespace Flyokai\Application\Bootstrap;
 
 use Amp\Injector\Application as AmpApplication;
-use Flyokai\Application\Application\ApplicationType;
+use Flyokai\ApplicationCore\Application\ApplicationType;
 use Flyokai\Application\Bootstrap\Bootstrap as RootBootstrap;
 use Flyokai\Application\Bootstrap\Type\Base as BaseBootstrap;
 use Flyokai\Application\Bootstrap\Type\Web as WebBootstrap;

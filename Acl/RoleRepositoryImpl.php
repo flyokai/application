@@ -4,8 +4,8 @@ namespace Flyokai\Application\Acl;
 
 use Amp\Injector\Meta\ParameterAttribute\ServiceParameter;
 use CuyZ\Valinor\MapperBuilder;
-use Flyokai\Application\Base\AbstractRepository;
-use Flyokai\Application\DB\InfraConnectionPool;
+use Flyokai\ApplicationCore\Base\AbstractRepository;
+use Flyokai\ApplicationCore\DB\InfraConnectionPool;
 use Flyokai\Application\Dto\Acl\Role;
 use Flyokai\Application\Dto\Acl\RoleSolid;
 use Flyokai\Application\Setup\TableName;

@@ -3,7 +3,7 @@
 namespace Flyokai\Application\Application;
 
 use Amp\Injector\Composition\Composition;
-use Flyokai\Application\Exception\EntityNotFoundException;
+use Flyokai\ApplicationCore\Exception\EntityNotFoundException;
 
 class RepositoryContainer
 {

@@ -8,10 +8,10 @@ use Symfony\Component\Console\Helper\HelperInterface;
 use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Flyokai\Application\Setup\Step\Installed as InstalledSteps;
-use Flyokai\Application\Setup\Step\Patrol as StepPatrol;
+use Flyokai\ApplicationCore\Setup\Step\Installed as InstalledSteps;
+use Flyokai\ApplicationCore\Setup\Step\Patrol as StepPatrol;
 
-class StepContext implements Context
+class StepContext implements DbContext
 {
     /**
      * @param Container<Provider> $container

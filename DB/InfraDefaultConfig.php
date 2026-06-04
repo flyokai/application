@@ -3,7 +3,7 @@
 namespace Flyokai\Application\DB;
 
 use Amp\Mysql\MysqlConfig;
-use Flyokai\Application\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
 use Flyokai\LaminasDbDriverAsync\AsyncPdo\PdoWorkerPool as AsyncPdoWorkerPool;
 
 /**

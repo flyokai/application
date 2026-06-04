@@ -2,7 +2,7 @@
 
 namespace Flyokai\Application\Console\InputDefinition\ClusterStart;
 
-use Flyokai\Application\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
 use Flyokai\Application\Application\ConfigPath;
 use Flyokai\Application\Console\Helper\Validators;
 use Flyokai\Application\Misc\LogLevel;

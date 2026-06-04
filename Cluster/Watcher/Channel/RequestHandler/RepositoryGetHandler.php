@@ -7,7 +7,7 @@ use CuyZ\Valinor\Mapper\MappingError;
 use Flyokai\Application\Application\RepositoryContainer;
 use Flyokai\Application\Cluster\Channel\Request\RepositoryGet;
 use Flyokai\Application\Cluster\Channel\Response\RepositoryEntity;
-use Flyokai\Application\Exception\EntityNotFoundException;
+use Flyokai\ApplicationCore\Exception\EntityNotFoundException;
 use Flyokai\DataMate\InvalidEntity;
 use Flyokai\AmpChannelDispatcher\ErrorResponse;
 use Flyokai\AmpChannelDispatcher\Request;

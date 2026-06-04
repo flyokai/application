@@ -2,15 +2,15 @@
 
 namespace Flyokai\Application\Setup\Install\Init;
 
-use Flyokai\Application\Application\Config as AppConfig;
-use Flyokai\Application\Application\Config\ConfigPile as AppConfigPile;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config\ConfigPile as AppConfigPile;
 use Flyokai\Application\Application\ConfigPath;
 use Flyokai\Application\Console\InputDefinition\SetupInstall\BaseConfigTuner as BaseConfigDefinition;
 use Flyokai\Application\Console\InputDefinition\SetupInstall\CryptTuner as CryptDefinition;
 use Flyokai\Application\Console\InputDefinition\SetupInstall\DbConfigTuner as DbConfigDefinition;
 use Flyokai\Application\Console\InputDefinition\SetupInstall\HttpTuner as HttpDefinition;
-use Flyokai\Application\Setup\AbstractStep;
-use Flyokai\Application\Setup\Context;
+use Flyokai\ApplicationCore\Setup\AbstractStep;
+use Flyokai\ApplicationCore\Setup\Context;
 
 class InitConfig extends AbstractStep
 {

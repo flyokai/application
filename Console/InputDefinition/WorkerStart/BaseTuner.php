@@ -2,7 +2,7 @@
 
 namespace Flyokai\Application\Console\InputDefinition\WorkerStart;
 
-use Flyokai\Application\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
 use Flyokai\Application\Application\ConfigPath;
 use Flyokai\Application\Misc\LogLevel;
 use Flyokai\Generic\State;

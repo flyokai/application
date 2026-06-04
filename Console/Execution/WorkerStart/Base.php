@@ -11,7 +11,7 @@ use Flyokai\Application\Bootstrap\BootstrapException;
 use Flyokai\Application\Console\Execution\SymfonyContext;
 use Flyokai\Application\Console\InputDefinition\WorkerStart\BaseTuner as BaseDefinition;
 use Flyokai\Application\DB\Config as DbConfig;
-use Flyokai\Application\DB\ConnectionPool as DbConnectionPool;
+use Flyokai\ApplicationCore\DB\ConnectionPool as DbConnectionPool;
 use Flyokai\Application\DB\DefaultConfig as DefaultDbConfig;
 use Flyokai\Application\DB\TwoLevelConnectionPool as DbTwoLevelConnectionPool;
 use Flyokai\Application\Di\DiException;

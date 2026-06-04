@@ -5,10 +5,10 @@ namespace Flyokai\Application\Setup\Install\Prepare;
 use Amp\Injector\Meta\ParameterAttribute\ServiceParameter;
 use Laminas\Db\Adapter\Adapter;
 use Flyokai\Application\DB\AsyncPdoConnectionPool;
-use Flyokai\Application\Setup\AbstractStep;
-use Flyokai\Application\Setup\Context;
+use Flyokai\ApplicationCore\Setup\AbstractStep;
+use Flyokai\ApplicationCore\Setup\Context;
 use Flyokai\Application\Setup\DbStepHelper;
-use Flyokai\Application\Setup\Step\Repeatable as StepRepeatable;
+use Flyokai\ApplicationCore\Setup\Step\Repeatable as StepRepeatable;
 
 class DbStart extends AbstractStep implements StepRepeatable
 {

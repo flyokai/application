@@ -2,6 +2,8 @@
 
 namespace Flyokai\Application\DB;
 
+use Flyokai\ApplicationCore\DB\ConnectionPool;
+
 use Amp\Mysql\MysqlConnectionPool;
 use Laminas\Db\Adapter\Adapter;
 use Flyokai\LaminasDbDriverAmp\AmpDriver;

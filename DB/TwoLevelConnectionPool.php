@@ -2,6 +2,8 @@
 
 namespace Flyokai\Application\DB;
 
+use Flyokai\ApplicationCore\DB\ConnectionPool;
+
 use Amp\Cancellation;
 use Laminas\Db\Adapter\Adapter;
 use Flyokai\Application\DB\TwoLevelConnectionPool\AdapterPool;

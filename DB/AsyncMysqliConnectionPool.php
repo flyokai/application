@@ -2,6 +2,8 @@
 
 namespace Flyokai\Application\DB;
 
+use Flyokai\ApplicationCore\DB\ConnectionPool;
+
 use Laminas\Db\Adapter\Adapter;
 use Flyokai\LaminasDbDriverAsync\AsyncMysqli\LinkPool;
 use Flyokai\LaminasDbDriverAsync\AsyncMysqli\Driver as MysqliDriver;

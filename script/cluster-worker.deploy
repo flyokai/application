@@ -11,9 +11,9 @@ require_once FLYOK_BOOTSTRAP;
 use Amp\Cluster\Cluster;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Input\ArgvInput;
-use Flyokai\Application\Application\ApplicationType;
-use Flyokai\Application\Bootstrap\Registry as BootstrapRegistry;
-use Flyokai\Application\Bootstrap\RootBootstrap;
+use Flyokai\ApplicationCore\Application\ApplicationType;
+use Flyokai\ApplicationCore\Bootstrap\Registry as BootstrapRegistry;
+use Flyokai\ApplicationCore\Bootstrap\RootBootstrap;
 use Symfony\Component\Console\Application as ConsoleApplication;
 use Flyokai\Application\Console\CommandLoader;
 

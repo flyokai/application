@@ -3,9 +3,9 @@
 namespace Flyokai\Application\Bootstrap;
 
 use CuyZ\Valinor\Mapper\MappingError;
-use Flyokai\Application\Application\ApplicationType;
+use Flyokai\ApplicationCore\Application\ApplicationType;
 use Flyokai\Application\Di\DiConfig as DiConfig;
-use Flyokai\Application\Http\WebRouteRegistry;
+use Flyokai\ApplicationCore\Http\WebRouteRegistry;
 use Laminas\Config\Config as LaminasConfig;
 use Flyokai\Application\Di\DiException;
 

@@ -2,6 +2,9 @@
 
 namespace Flyokai\Application\DB;
 
+use Flyokai\ApplicationCore\DB\ConnectionPool;
+use Flyokai\ApplicationCore\DB\InfraConnectionPool;
+
 /**
  * Same as {@see AsyncMysqliConnectionPool} but typed as an {@see InfraConnectionPool}
  * so DI can wire the cluster's `flyok_*` infra repositories at a distinct

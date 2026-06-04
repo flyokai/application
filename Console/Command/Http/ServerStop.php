@@ -27,7 +27,7 @@ class ServerStop extends Command
         $this->setHelp("Example: http:stop -f /path/to/http-server.pid");
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $pidFile = $input->getOption('pid-file');
         $pid = $this->fileToPid((string)$pidFile);

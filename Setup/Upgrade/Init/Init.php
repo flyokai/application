@@ -2,8 +2,8 @@
 
 namespace Flyokai\Application\Setup\Upgrade\Init;
 
-use Flyokai\Application\Setup\AbstractStep;
-use Flyokai\Application\Setup\Context;
+use Flyokai\ApplicationCore\Setup\AbstractStep;
+use Flyokai\ApplicationCore\Setup\Context;
 
 class Init extends AbstractStep
 {

@@ -10,10 +10,8 @@ use Amp\Sync\LocalKeyedMutex;
 use function Amp\Injector\{arguments, definitions, names, object, singleton, value};
 use function Amp\Injector\{injectableFactory, compositionFactory, compositionItem};
 use Monolog\Processor\PsrLogMessageProcessor;
-use Flyokai\Application\DB\ConnectionPool;
-use Flyokai\ApplicationCore\DB\ConnectionPool as CoreConnectionPool;
-use Flyokai\Application\DB\InfraConnectionPool;
-use Flyokai\ApplicationCore\DB\InfraConnectionPool as CoreInfraConnectionPool;
+use Flyokai\ApplicationCore\DB\ConnectionPool;
+use Flyokai\ApplicationCore\DB\InfraConnectionPool;
 use Flyokai\Application\DB\AmpConnectionPool;
 use Flyokai\Application\DB\AsyncPdoConnectionPool;
 use Flyokai\Application\DB\AsyncMysqliConnectionPool;
@@ -35,7 +33,7 @@ use Flyokai\Application\Application\Crypt\Hash as CryptHash;
 use Flyokai\Application\Application\Crypt\HashImpl as CryptHashImpl;
 use Flyokai\Application\Application\Cache as AppCache;
 use Flyokai\Application\Application\CacheImpl as AppCacheImpl;
-use Flyokai\Application\Application\DtoExtensionRegistry;
+use Flyokai\ApplicationCore\Application\DtoExtensionRegistry;
 use Flyokai\Application\Application\RepositoryContainer;
 use Flyokai\Application\Dto\Acl\Role as AclRoleDto;
 use Amp\Injector\Composition\CompositionOrdered;
@@ -89,11 +87,9 @@ return [
         //ConnectionPool::class => AmpConnectionPool::class,
         //ConnectionPool::class => AsyncPdoConnectionPool::class,
         ConnectionPool::class => AsyncMysqliConnectionPool::class,
-        CoreConnectionPool::class => AsyncMysqliConnectionPool::class,
         // Cluster's own `flyok_*` infra DB — independent of db.connection.active. See
         // Flyokai\ApplicationCore\DB\InfraConnectionPool for the rationale.
         InfraConnectionPool::class => InfraAsyncMysqliConnectionPool::class,
-        CoreInfraConnectionPool::class => InfraAsyncMysqliConnectionPool::class,
         //ConnectionPool::class => TwoLevelConnectionPool::class,
         AclRoleManagement::class => AclRoleManagementImpl::class,
         AclRoleRepository::class => AclRoleRepositoryImpl::class,

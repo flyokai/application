@@ -2,7 +2,7 @@
 
 namespace Flyokai\Application\Console\Command\Setup;
 
-use Flyokai\Application\Setup\Step\Installed as InstalledSteps;
+use Flyokai\ApplicationCore\Setup\Step\Installed as InstalledSteps;
 use Flyokai\DataMate\Helper\SelfFactory;
 
 class Upgrade extends AbstractSetup

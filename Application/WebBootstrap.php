@@ -12,7 +12,7 @@ use Flyokai\Application\Controller;
 use Flyokai\Application\Http\RouterBuilder;
 use Flyokai\Application\Http\ServerBuilder;
 use Flyokai\Application\Http\ServerRunner\Config as ServerRunnerConfig;
-use Flyokai\Application\Http\WebRouteRegistry;
+use Flyokai\ApplicationCore\Http\WebRouteRegistry;
 use Flyokai\Application\Bootstrap\Type\Web as TypeWeb;
 
 class WebBootstrap implements ModuleBootstrap, TypeWeb

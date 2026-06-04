@@ -2,11 +2,11 @@
 
 namespace Flyokai\Application\Setup\Upgrade\Finalize;
 
-use Flyokai\Application\Application\Config as AppConfig;
-use Flyokai\Application\Application\Config\ConfigPile as AppConfigPile;
-use Flyokai\Application\Setup\AbstractStep;
-use Flyokai\Application\Setup\Context;
-use Flyokai\Application\Setup\Step\Repeatable as StepRepeatable;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config\ConfigPile as AppConfigPile;
+use Flyokai\ApplicationCore\Setup\AbstractStep;
+use Flyokai\ApplicationCore\Setup\Context;
+use Flyokai\ApplicationCore\Setup\Step\Repeatable as StepRepeatable;
 
 class Finish extends AbstractStep implements StepRepeatable
 {

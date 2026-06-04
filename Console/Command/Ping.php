@@ -29,7 +29,7 @@ class Ping extends Command
         parent::configure();
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->aclProvider->get();
         $output->writeln('Pong!');

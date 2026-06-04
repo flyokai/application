@@ -3,7 +3,7 @@
 namespace Flyokai\Application\Base;
 
 use Laminas\Db\Sql\Where;
-use Flyokai\Application\Exception\EntityNotFoundException;
+use Flyokai\ApplicationCore\Exception\EntityNotFoundException;
 use Laminas\Db\Sql\Predicate\Operator;
 use Laminas\Db\Sql\ExpressionInterface;
 use Laminas\Db\Sql\Predicate\PredicateSet;

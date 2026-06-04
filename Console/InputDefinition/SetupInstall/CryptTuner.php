@@ -2,7 +2,7 @@
 
 namespace Flyokai\Application\Console\InputDefinition\SetupInstall;
 
-use Flyokai\Application\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
 use Flyokai\Application\Application\ConfigPath;
 use Flyokai\Application\Application\Crypt\HashImpl;
 use Flyokai\Generic\State;

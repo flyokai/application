@@ -4,7 +4,7 @@ namespace Flyokai\Application\Cluster\Repository;
 
 use Flyokai\Application\Cluster\Channel\Request as ChannelRequest;
 use Flyokai\Application\Cluster\Channel\Response as ChannelResponse;
-use Flyokai\Application\Exception\EntityNotFoundException;
+use Flyokai\ApplicationCore\Exception\EntityNotFoundException;
 use Flyokai\DataMate\HasIdDto;
 use Flyokai\AmpChannelDispatcher\DispatcherException;
 use Flyokai\AmpChannelDispatcher\ErrorResponse;

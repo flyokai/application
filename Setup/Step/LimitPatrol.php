@@ -1,9 +1,9 @@
 <?php
 
-namespace Flyokai\Application\Setup\Step;
+namespace Flyokai\ApplicationCore\Setup\Step;
 
-use Flyokai\Application\Setup\Step;
-use Flyokai\Application\Setup\StepContainer;
+use Flyokai\ApplicationCore\Setup\Step;
+use Flyokai\ApplicationCore\Setup\StepContainer;
 
 class LimitPatrol implements Patrol
 {

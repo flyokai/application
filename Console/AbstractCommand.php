@@ -48,7 +48,7 @@ abstract class AbstractCommand extends Command
         );
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $input = $this->tuneInput($input, $output);
         $context = ($this->contextFactory)(

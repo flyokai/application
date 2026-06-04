@@ -2,6 +2,8 @@
 
 namespace Flyokai\Application\DB;
 
+use Flyokai\ApplicationCore\DB\ConnectionPool;
+
 use Laminas\Db\Adapter\Adapter;
 use Flyokai\LaminasDbDriverAsync\AsyncPdo\Connection as AsyncPdoConnection;
 use Flyokai\LaminasDbDriverAsync\AsyncPdo\Driver as AsyncPdoDriver;

@@ -21,7 +21,7 @@ use Flyokai\Application\Console\InputDefinition\SetupUpgrade\AdditionalTuner as 
 use Flyokai\Application\Console\Input\SetupUpgrade\BaseTuner as UpgradeBaseInputTuner;
 use Flyokai\Application\Console\Input\SetupUpgrade\AdditionalTuner as UpgradeAdditionalInputTuner;
 use Flyokai\Application\Setup\DbStepHelper;
-use Flyokai\Application\Setup\StepContainer;
+use Flyokai\ApplicationCore\Setup\StepContainer;
 use Symfony\Component\Console\Application as ConsoleApplication;
 use Flyokai\Application\Console\Command\Setup\Install as InstallCommand;
 use Flyokai\Application\Console\Command\Setup\Upgrade as UpgradeCommand;

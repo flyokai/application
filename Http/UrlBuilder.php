@@ -3,8 +3,8 @@
 namespace Flyokai\Application\Http;
 
 use League\Uri\Uri;
-use Flyokai\Application\Application\Config as AppConfig;
-use Flyokai\Application\Application\Config\ConfigPile as AppConfigPile;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config\ConfigPile as AppConfigPile;
 use Flyokai\Application\Application\ConfigPath;
 use Flyokai\SymfonyConsole\Input\Helper\HttpUrlValidator;
 

@@ -3,7 +3,7 @@
 namespace Flyokai\Application\Application\Crypt;
 
 use Random\RandomException;
-use Flyokai\Application\Application\Config as AppConfig;
+use Flyokai\ApplicationCore\Application\Config as AppConfig;
 use Flyokai\SymfonyConsole\Input\ValidationException as InputValidationException;
 
 class HashImpl implements Hash

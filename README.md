@@ -126,7 +126,7 @@ Switch to a different pool by overriding the alias in `diconfig.php`.
 ## CLI
 
 ```php
-use Flyokai\Application\Console\AbstractCommand;
+use Flyokai\ApplicationCore\Console\AbstractCommand;
 
 final class HelloCommand extends AbstractCommand
 {

@@ -13,9 +13,9 @@
 require_once FLYOK_BOOTSTRAP;
 require_once FLYOK_AUTOLOAD_PATH;
 
-use Flyokai\Application\Application\ApplicationType;
-use Flyokai\Application\Bootstrap\Registry as BootstrapRegistry;
-use Flyokai\Application\Bootstrap\RootBootstrap;
+use Flyokai\ApplicationCore\Application\ApplicationType;
+use Flyokai\ApplicationCore\Bootstrap\Registry as BootstrapRegistry;
+use Flyokai\ApplicationCore\Bootstrap\RootBootstrap;
 use Symfony\Component\Console\Application as ConsoleApplication;
 use Flyokai\Application\Console\CommandLoader;
 use function Amp\trapSignal;

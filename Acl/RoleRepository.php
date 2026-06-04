@@ -4,7 +4,7 @@ namespace Flyokai\Application\Acl;
 
 use Flyokai\Application\Dto\Acl\Role;
 use Flyokai\Application\Dto\Acl\RoleSolid;
-use Flyokai\Application\Exception\EntityNotFoundException;
+use Flyokai\ApplicationCore\Exception\EntityNotFoundException;
 use Flyokai\DataMate\HasIdDto;
 
 interface RoleRepository

@@ -12,7 +12,7 @@ use Flyokai\Application\Acl\RoleRepositoryImpl;
 use Flyokai\Application\Application\AbortException;
 use Flyokai\Application\Console\Execution\SymfonyContext;
 use Flyokai\Application\Console\InputDefinition\AclRoleCreate\BaseTuner as MyInputDefinition;
-use Flyokai\Application\Exception\EntityNotFoundException;
+use Flyokai\ApplicationCore\Exception\EntityNotFoundException;
 use Flyokai\Generic\Execution;
 use Flyokai\SymfonyConsole\Input\Helper\SelectionValidator;
 use Flyokai\SymfonyConsole\Input\QuestionFactory;

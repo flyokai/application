@@ -5,7 +5,7 @@ namespace Flyokai\Application\Console\Execution\ClusterStart;
 use Amp\Injector\InjectionException;
 use Amp\Injector\LifecycleException;
 use CuyZ\Valinor\Mapper\MappingError;
-use Flyokai\Application\Application\ApplicationType;
+use Flyokai\ApplicationCore\Application\ApplicationType;
 use Flyokai\Application\Application\Logger\StreamHandler as LoggerStreamHandler;
 use Flyokai\Application\Bootstrap\BootstrapException;
 use Flyokai\Application\Bootstrap\Registry as BootstrapRegistry;

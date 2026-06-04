@@ -7,9 +7,9 @@ use Amp\Injector\Meta\ParameterAttribute\FactoryParameter;
 use Amp\Injector\Meta\ParameterAttribute\ServiceParameter;
 use Amp\Injector\Provider;
 use Flyokai\Application\Console\InputDefinition\SymfonyBuilder as InputDefinitionBuilder;
-use Flyokai\Application\Setup\Step\Installed as InstalledSteps;
+use Flyokai\ApplicationCore\Setup\Step\Installed as InstalledSteps;
 use Flyokai\Application\Setup\Step\LimitPatrol;
-use Flyokai\Application\Setup\StepContainer;
+use Flyokai\ApplicationCore\Setup\StepContainer;
 use Flyokai\Application\Setup\StepContext;
 use Flyokai\Generic\Tuner as InputTuner;
 use Flyokai\SymfonyConsole\Input\InputState as InputState;
@@ -39,7 +39,7 @@ abstract class AbstractSetup extends Command
         parent::__construct($name);
     }
 
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $input = $this->tuneInput($input, $output);
         $installedSteps = new InstalledSteps;
