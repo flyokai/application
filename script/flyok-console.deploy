@@ -1,0 +1,47 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Values for these constants will be replaced during installation
+ */
+\define('FLYOK_BOOTSTRAP', '$$FLYOK_BOOTSTRAP$$');
+\define('FLYOK_APP_TYPE', '$$FLYOK_APP_TYPE$$');
+\define('FLYOK_APP_NAME', '$$FLYOK_APP_NAME$$');
+\define('FLYOK_COMMAND_LOADER', '$$FLYOK_COMMAND_LOADER$$');
+\define('FLYOK_CONSOLE_APP', '$$FLYOK_CONSOLE_APP$$');
+
+require_once FLYOK_BOOTSTRAP;
+require_once FLYOK_AUTOLOAD_PATH;
+
+use Flyokai\ApplicationCore\Application\ApplicationType;
+use Flyokai\ApplicationCore\Bootstrap\Registry as BootstrapRegistry;
+use Flyokai\ApplicationCore\Bootstrap\RootBootstrap;
+use Symfony\Component\Console\Application as ConsoleApplication;
+use Flyokai\Application\Console\CommandLoader;
+use function Amp\trapSignal;
+
+$handler = new \Flyokai\Application\ErrorHandler;
+set_error_handler([$handler, 'handler']);
+
+date_default_timezone_set('UTC');
+\Flyokai\Misc\ProfilerFacade::setEnabled(false);
+
+$rootBootstrap = new RootBootstrap(
+    ApplicationType::from(FLYOK_APP_TYPE),
+    FLYOK_APP_NAME,
+    BootstrapRegistry::modules(),
+);
+
+$application = $rootBootstrap->bootstrapApplication();
+
+$application->start();
+
+/** @var CommandLoader $commandLoader */
+$commandLoader = $application->getContainer()->get(FLYOK_COMMAND_LOADER);
+
+/** @var ConsoleApplication $console */
+$console = $application->getContainer()->get(FLYOK_CONSOLE_APP);
+$console->setCommandLoader($commandLoader);
+$console->run();
+
+$application->stop();
