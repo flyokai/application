@@ -1,0 +1,37 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Values for these constants will be replaced during installation
+ */
+\define('DS', DIRECTORY_SEPARATOR);
+\define('BP', '$$BP$$');
+\define('VENDOR_PATH', BP . '/app/etc/vendor_path.php');
+\define('FLYOK_BP', '$$FLYOK_BP$$');
+\define('FLYOK_BIN_DIR', '$$FLYOK_BIN_DIR$$');
+\define('FLYOK_CLUSTER_WORKER', '$$FLYOK_CLUSTER_WORKER$$');
+\define('FLYOK_STORAGE_DIR', '$$FLYOK_STORAGE_DIR$$');
+\define('FLYOK_VAR_DIR', '$$FLYOK_VAR_DIR$$');
+\define('FLYOK_TMP_DIR', '$$FLYOK_TMP_DIR$$');
+\define('FLYOK_VENDOR_PATH', '$$FLYOK_VENDOR_PATH$$');
+\define('FLYOK_AUTOLOAD_PATH', '$$FLYOK_AUTOLOAD_PATH$$');
+\define('FLYOK_CONFIG_FILE', '$$FLYOK_CONFIG_FILE$$');
+
+use function Amp\Internal\formatStacktrace;
+
+if (!function_exists('dumpDebugBacktrace')) {
+    function dumpDebugBacktrace(): bool
+    {
+        echo "\n".debugBacktrace()."\n\n";
+        return true;
+    }
+}
+
+if (!function_exists('debugBacktrace')) {
+    function debugBacktrace(): string
+    {
+        $trace = \debug_backtrace(\DEBUG_BACKTRACE_IGNORE_ARGS);
+        \array_shift($trace);
+        return formatStacktrace($trace);
+    }
+}
