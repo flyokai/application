@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+
+require __DIR__ . '/flyok-bootstrap.php';
+
+use Flyokai\ApplicationCore\Application\ApplicationType;
+use Flyokai\Application\Bootstrap\Registry as BootstrapRegistry;
+use Flyokai\Application\Bootstrap\RootBootstrap;
+use Symfony\Component\Console\Application as ConsoleApplication;
+use Flyokai\Application\Console\CommandLoader;
+use function Amp\trapSignal;
+
+$rootBootstrap = new RootBootstrap(
+    ApplicationType::Setup,
+    'flyok-setup',
+    BootstrapRegistry::modules(),
+);
+
+$application = $rootBootstrap->bootstrapApplication();
+
+$application->start();
+
+/** @var CommandLoader $commandLoader */
+$commandLoader = $application->getContainer()->get('setup:command:loader');
+
+/** @var ConsoleApplication $console */
+$console = $application->getContainer()->get('setup:app');
+$console->setCommandLoader($commandLoader);
+$console->run();
+
+$application->stop();
