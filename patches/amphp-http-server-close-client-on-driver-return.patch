@@ -1,0 +1,44 @@
+Close the client when the HTTP driver returns normally.
+
+Amp\Http\Server\SocketHttpServer::handleClient() only closes the socket on
+three paths: a failed TLS handshake, a not-yet-started server, or an exception
+escaping into the catch block. When $driver->handleClient() returns *normally*
+-- which is what happens when a peer RSTs a connection sitting idle in HTTP/1.1
+keep-alive -- the finally block merely unsets the driver from the map and the
+socket is never closed.
+
+Nothing frees the descriptor afterwards, because neither ReadableResourceStream
+::close() nor WritableResourceStream::close() calls fclose() on a socket; each
+does stream_socket_shutdown(SHUT_RD/SHUT_WR) and drops its own reference. The
+fd is released only once both halves free it and the refcount reaches zero, so
+with no close() at all the fd and its event-loop watcher are retained forever.
+
+Worse, whether the leak is merely wasteful or actively burns a core depends on
+the write queue at the moment of abandonment (WritableResourceStream's watcher
+finally): an empty queue leaves the watcher disabled (idle leak), a non-empty
+one leaves it ENABLED. A dead socket is permanently "writable" to epoll, so the
+watcher then retries a failing write forever -- measured at ~30k EPIPE writes
+per second, per leaked descriptor, indefinitely.
+
+Observed in production: two cluster workers pinned at 100% CPU for 19 days
+holding 35 and 37 orphaned descriptors. Reproduced locally at ~60% of idle
+keep-alive connections that are RST; zero leaks with this patch applied.
+
+Note that flyokai's own Flyokai\DataService\DataServer\SocketDataServer::
+handleClient(), which is modelled on this method, already calls $client->close()
+in the equivalent finally block -- which is why the data-service listener never
+leaked while the HTTP listener did.
+
+Applies to: amphp/http-server 3.4.5
+Upstream: https://github.com/amphp/http-server/issues/390 (PR: .../pull/391)
+
+--- a/src/SocketHttpServer.php
++++ b/src/SocketHttpServer.php
+@@ -365,6 +365,7 @@
+             try {
+                 $driver->handleClient($client, $socket, $socket);
+             } finally {
++                $client->close(); // flyokai-patch: close on normal driver return
+                 unset($this->drivers[$id]);
+             }
+         } catch (\Throwable $exception) {
