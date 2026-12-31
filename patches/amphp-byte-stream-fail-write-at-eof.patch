@@ -1,0 +1,67 @@
+Fail the write when a dead TLS socket reports no progress.
+
+Amp\ByteStream\WritableResourceStream's onWritable callback decides that a write
+failed only when fwrite() returned zero AND a PHP warning was captured
+($errorCode !== 0). On a TLS stream that is no longer connected this test does
+not hold: PHP's openssl stream wrapper returns int(0) -- never false -- and only
+surfaces "SSL: Connection reset by peer" / "SSL: Broken pipe" for the first
+failure or two. From then on fwrite() keeps issuing write(2) (which keeps
+returning EPIPE) but raises nothing, so $errorCode stays 0.
+
+The callback therefore falls through to the partial-write branch, unshifts the
+unwritten chunk back onto the queue and returns. The `finally` block only
+disables or cancels the watcher when $writes is empty, so with a re-queued chunk
+and $writable still true the writable watcher is left ENABLED on a dead
+descriptor -- which epoll reports as permanently writable. The result is an
+unbounded busy loop: one failing write per loop iteration, forever.
+
+The fiber that called write() is never resumed either, so whatever `finally`
+would have closed the socket never runs; the descriptor leaks along with the
+spin. That is why closing the client from the caller's finally block (the
+earlier SocketHttpServer patch) does not help here -- control never returns to
+it.
+
+Measured in production on broto: worker pinned at 100% of one core, 36695
+write() calls in 5s, every one EPIPE, all re-sending the same 61-byte TLS
+application-data record on a single orphaned descriptor with no remaining entry
+in /proc/net/tcp. Before the SocketHttpServer patch the same signature ran on
+both workers (200%); afterwards on one (100%), with an identical user/system
+split (68/32 -> 34.5/15.7).
+
+Adding \feof() to the failure test closes the gap: a stream at EOF that accepted
+zero bytes has failed, whether or not PHP bothered to warn. $firstWrite is kept
+so the macOS/FreeBSD buffer-refill case the original guard was written for is
+unaffected -- and on a genuinely dead socket no earlier chunk can have succeeded,
+so $firstWrite is always true there.
+
+Verified: with the silent-zero condition simulated, stock spins at 100% of one
+core with write() never returning; patched, write() throws StreamException and
+the watcher is cancelled.
+
+Applies to: amphp/byte-stream 2.x (WritableResourceStream)
+Upstream: report alongside the SocketHttpServer close-on-return issue
+--- a/src/WritableResourceStream.php
++++ b/src/WritableResourceStream.php
+@@ -134,10 +134,20 @@
+                         // Broken pipes between processes on macOS/FreeBSD do not detect EOF properly.
+                         // fwrite() may write zero bytes on subsequent calls due to the buffer filling again.
+                         /** @psalm-suppress TypeDoesNotContainType $errorCode may be set by error handler. */
+-                        if ($written === 0 && $errorCode !== 0 && $firstWrite) {
++                        // flyokai-patch: treat a no-progress write on a stream at EOF as a
++                        // failure, not as a partial write. PHP's TLS streams return int(0)
++                        // from fwrite() on a broken connection and raise the accompanying
++                        // warning only for the first failure or two; after that the write(2)
++                        // still returns EPIPE but no PHP error surfaces, so $errorCode is 0.
++                        // Falling through to the partial-write branch below re-queues the
++                        // chunk and returns with the writable watcher still enabled, and a
++                        // dead fd is permanently writable -- an unkillable 100% CPU loop.
++                        if ($written === 0 && ($errorCode !== 0 || \feof($resource)) && $firstWrite) {
+                             $writable = false;
+                             $suspension?->resume(static fn () => throw new StreamException(
+-                                \sprintf('Failed to write to stream (%d): %s', $errorCode, $errorMessage)
++                                $errorCode !== 0
++                                    ? \sprintf('Failed to write to stream (%d): %s', $errorCode, $errorMessage)
++                                    : 'Failed to write to stream: the peer closed the connection'
+                             ));
+ 
+                             continue;
